@@ -70,7 +70,7 @@ var SECTIONS_HTML=
  '<label>Seu WhatsApp *<input type="tel" name="whats" autocomplete="tel" inputmode="tel" placeholder="(16) 90000-0000" required></label>'+
  '<label>E-mail <span>(opcional)</span><input type="email" name="email" autocomplete="email"></label>'+
  '<label>Foto ou PDF da receita<input type="file" name="receita" accept="image/*,.pdf"></label>'+
- '<p class="lj-hint">A foto da receita é enviada dentro da conversa do WhatsApp, na etapa seguinte — ela não fica salva neste site. Ao continuar, o WhatsApp abre com um resumo dos seus dados; basta anexar a foto da receita na conversa e enviar.</p>'+
+ '<p class="lj-hint">A foto da receita é enviada dentro da conversa do WhatsApp, na etapa seguinte — ela não fica salva neste site. Ao continuar, o WhatsApp abre com um resumo dos seus dados; basta anexar a foto da receita na conversa e enviar. Sua receita é usada só para o orçamento e o preparo. Não compartilhamos seus dados.</p>'+
  '<label>Observações <span>(opcional)</span><textarea name="obs" placeholder="Ex.: fórmula para 60 cápsulas, retirar na loja…"></textarea></label>'+
  '<label class="lj-lgpd"><input type="checkbox" name="lgpd" required><span>Autorizo a Sete Lírios a usar meus dados e a imagem da receita apenas para preparar o orçamento, conforme a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>. *</span></label>'+
  '<button class="btn dark" type="submit">Enviar pelo WhatsApp</button>'+
@@ -186,7 +186,7 @@ function setEntrega(zona,bairro){entrega={zona:zona,bairro:bairro||''};save(LJ_E
 /* ---------------- checkout (demonstração) ---------------- */
 function checkoutHTML(){
   return '<h3>Finalizar compra</h3>'+
-  '<div class="lj-demo"><b>Ambiente de demonstração</b> — nenhum pagamento real é processado. O pagamento oficial entra com a conta Mercado Pago da farmácia.</div>'+
+  '<div class="lj-demo"><b>Ambiente de demonstração</b> — nenhum pagamento real é processado. O pagamento oficial entra com a conta Mercado Pago da farmácia. Quando ativado, o pagamento é processado pela plataforma oficial (Mercado Pago), com Pix e cartão tokenizado.</div>'+
   '<form class="lj-ck" id="lj-ckform" novalidate>'+
   '<div class="lj-err" id="lj-ckerr" role="alert"></div>'+
   '<fieldset><legend>Seus dados</legend>'+
