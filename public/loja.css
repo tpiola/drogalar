@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---------- Seção Loja ---------- */
-.lj-sub{max-width:720px;margin:10px auto 0;color:var(--mut,#66796C);font-size:17px;line-height:1.55;text-align:center}
+.lj-sub{max-width:720px;margin:10px auto 0;color:var(--mut,#56685C);font-size:17px;line-height:1.55;text-align:center}
 .lj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 @media(min-width:820px){.lj-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
 .lj-card{background:var(--card,#fff);border:1px solid var(--line,#D8DCD2);border-radius:var(--r,16px);overflow:hidden;display:flex;flex-direction:column}
@@ -13,14 +13,14 @@
 .lj-card .lj-ph img{width:100%;height:200px;object-fit:contain;display:block;background:#eef6ee;padding:10px 0}
 @media(min-width:820px){.lj-card .lj-ph img{height:215px}}
 .lj-card .lj-bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.lj-card .lj-meta{font-size:13px;color:var(--mut,#66796C);letter-spacing:.2px}
+.lj-card .lj-meta{font-size:13px;color:var(--mut,#56685C);letter-spacing:.2px}
 .lj-card h3{font-size:18px;line-height:1.25;color:var(--ink,#26302A)}
-.lj-card .lj-desc{font-size:14.5px;line-height:1.5;color:var(--mut,#66796C)}
+.lj-card .lj-desc{font-size:14.5px;line-height:1.5;color:var(--mut,#56685C)}
 .lj-card .lj-pr{margin-top:auto;padding-top:8px}
 .lj-card .lj-pr b{display:block;font:800 22px/1.1 var(--fd,'Figtree',sans-serif);color:var(--gd,#1E4634)}
-.lj-card .lj-pr span{font-size:13px;color:var(--mut,#66796C)}
+.lj-card .lj-pr span{font-size:13px;color:var(--mut,#56685C)}
 .lj-card .lj-add{margin-top:10px;min-height:46px;font-size:15px;width:100%}
-.lj-note{margin-top:16px;font-size:13.5px;color:var(--mut,#66796C);text-align:center}
+.lj-note{margin-top:16px;font-size:13.5px;color:var(--mut,#56685C);text-align:center}
 .lj-orders-link{display:inline-block;margin-top:6px;font-weight:700;color:var(--gd,#1E4634)}
 
 /* ---------- Formulário de receita ---------- */
@@ -28,7 +28,7 @@
 @media(min-width:820px){.lj-rx{padding:30px 34px}}
 .lj-f{display:grid;gap:14px}
 .lj-f label{display:grid;gap:6px;font:700 14.5px/1.3 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
-.lj-f label span{font-weight:500;color:var(--mut,#66796C);font-size:13px}
+.lj-f label span{font-weight:500;color:var(--mut,#56685C);font-size:13px}
 .lj-f input[type=text],.lj-f input[type=email],.lj-f input[type=tel],.lj-f textarea,.lj-f select,
 .lj-ck input[type=text],.lj-ck input[type=tel],.lj-ck select{
   width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line,#D8DCD2);border-radius:10px;
@@ -36,10 +36,10 @@
 .lj-f textarea{min-height:84px;resize:vertical}
 .lj-f input:focus,.lj-f textarea:focus,.lj-f select:focus,.lj-ck input:focus,.lj-ck select:focus{outline:2px solid var(--g,#1E4634);outline-offset:1px;border-color:var(--g,#1E4634)}
 .lj-f input[type=file]{font-size:14.5px;padding:10px 0}
-.lj-lgpd{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--mut,#66796C)}
+.lj-lgpd{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--mut,#56685C)}
 .lj-lgpd input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--g,#1E4634)}
 .lj-lgpd a{color:var(--gd,#1E4634);font-weight:700}
-.lj-hint{font-size:13.5px;line-height:1.5;color:var(--mut,#66796C);background:var(--mint,#E9EEE7);border-radius:10px;padding:10px 12px}
+.lj-hint{font-size:13.5px;line-height:1.5;color:var(--mut,#56685C);background:var(--mint,#E9EEE7);border-radius:10px;padding:10px 12px}
 .lj-err{display:none;background:#fdecec;border:1px solid #e5a3a3;color:#7c1d1d;border-radius:10px;padding:10px 12px;font-size:14.5px}
 .lj-err.on{display:block}
 
@@ -48,11 +48,11 @@
 .lj-order{border:1px solid var(--line,#D8DCD2);border-radius:var(--r,16px);padding:16px;background:var(--card,#fff)}
 .lj-order header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .lj-order header b{font:800 17px/1.2 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
-.lj-order header span{font-size:13.5px;color:var(--mut,#66796C)}
+.lj-order header span{font-size:13.5px;color:var(--mut,#56685C)}
 .lj-order ul{margin:10px 0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink,#26302A)}
 .lj-order .lj-ot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .lj-order .lj-ot b{font-size:17px;color:var(--gd,#1E4634)}
-.lj-empty{text-align:center;color:var(--mut,#66796C);font-size:16px;padding:14px 0 4px}
+.lj-empty{text-align:center;color:var(--mut,#56685C);font-size:16px;padding:14px 0 4px}
 .lj-mini{min-height:42px;padding:0 18px;font-size:14px}
 
 /* ---------- Botão flutuante do carrinho ---------- */
@@ -74,7 +74,7 @@
 .lj-drawer.on{transform:none}
 .lj-drawer header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line,#D8DCD2)}
 .lj-drawer header b{font:800 20px/1.2 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
-.lj-x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mut,#66796C);padding:4px 8px}
+.lj-x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mut,#56685C);padding:4px 8px}
 .lj-items{flex:1;overflow:auto;padding:14px 20px;display:grid;gap:12px;align-content:start}
 .lj-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line,#D8DCD2);border-radius:12px;padding:10px}
 .lj-item img{width:52px;height:64px;object-fit:contain;background:var(--mint,#E9EEE7);border-radius:8px}
@@ -90,7 +90,7 @@
 .lj-row{display:flex;justify-content:space-between;font-size:15.5px;color:var(--ink,#26302A)}
 .lj-row.tot{font:800 19px/1.3 var(--fd,'Figtree',sans-serif);border-top:1px dashed var(--line,#D8DCD2);padding-top:8px}
 .lj-foot .btn{width:100%}
-.lj-cempty{text-align:center;color:var(--mut,#66796C);padding:26px 6px;font-size:16px;line-height:1.5}
+.lj-cempty{text-align:center;color:var(--mut,#56685C);padding:26px 6px;font-size:16px;line-height:1.5}
 
 /* ---------- Modal de checkout ---------- */
 .lj-modal{position:fixed;inset:0;z-index:96;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 12px;background:rgba(10,25,12,.55)}
@@ -103,7 +103,7 @@
 .lj-ck fieldset{border:1px solid var(--line,#D8DCD2);border-radius:12px;padding:14px;display:grid;gap:12px}
 .lj-ck legend{font:800 15px/1.2 var(--fd,'Figtree',sans-serif);color:var(--gd,#1E4634);padding:0 6px}
 .lj-ck label{display:grid;gap:6px;font:700 14.5px/1.3 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
-.lj-ck label span{font-weight:500;color:var(--mut,#66796C);font-size:13px}
+.lj-ck label span{font-weight:500;color:var(--mut,#56685C);font-size:13px}
 .lj-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lj-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lj-pay label{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line,#D8DCD2);border-radius:12px;padding:13px 12px;cursor:pointer;font-size:16px}
@@ -141,16 +141,16 @@ body.lj-lock{overflow:hidden}
 }
 
 /* ===== REDESIGN BOTICA — alinhamento de paleta (spec 28/12) ===== */
-.lj-sub{color:var(--mut,#66796C);text-align:left;margin-left:0}
+.lj-sub{color:var(--mut,#56685C);text-align:left;margin-left:0}
 .lj-card{border:1px solid var(--line,rgba(38,48,42,.16));border-radius:0;background:#fff}
 .lj-card .lj-ph{background:var(--areia,#F1EDE3)}
 .lj-card .lj-ph img{background:#fff}
 .lj-card h3{font:500 19px/1.25 'Fraunces',Georgia,serif;color:var(--ink,#26302A)}
-.lj-card .lj-meta{color:var(--salvia,#66796C)}
-.lj-card .lj-desc{color:var(--mut,#66796C)}
+.lj-card .lj-meta{color:var(--salvia,#56685C)}
+.lj-card .lj-desc{color:var(--mut,#56685C)}
 .lj-card .lj-pr b{font:600 20px/1.15 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
-.lj-card .lj-pr span{color:var(--salvia,#66796C)}
-.lj-note{color:var(--salvia,#66796C);font-size:12.5px;text-align:left}
+.lj-card .lj-pr span{color:var(--salvia,#56685C)}
+.lj-note{color:var(--salvia,#56685C);font-size:12.5px;text-align:left}
 .lj-orders-link{color:var(--botica,#1E4634)}
 .lj-rx{border:1px solid var(--line,rgba(38,48,42,.16));border-radius:0;background:#fff}
 .lj-f input[type=text],.lj-f input[type=email],.lj-f input[type=tel],.lj-f textarea,.lj-f select,
@@ -158,7 +158,7 @@ body.lj-lock{overflow:hidden}
 .lj-f input:focus,.lj-f textarea:focus,.lj-f select:focus,.lj-ck input:focus,.lj-ck select:focus{outline:2px solid var(--botica,#1E4634);border-color:var(--botica,#1E4634)}
 .lj-lgpd input{accent-color:var(--botica,#1E4634)}
 .lj-lgpd a{color:var(--botica,#1E4634)}
-.lj-hint{background:var(--nevoa,#E9EEE7);border-radius:0;color:var(--mut,#66796C)}
+.lj-hint{background:var(--nevoa,#E9EEE7);border-radius:0;color:var(--mut,#56685C)}
 .lj-err{border-radius:0}
 .lj-order{border:1px solid var(--line,rgba(38,48,42,.16));border-radius:0;background:#fff}
 .lj-order header b{color:var(--ink,#26302A)}
@@ -185,3 +185,11 @@ body.lj-lock{overflow:hidden}
 .lj-payload{background:var(--nevoa,#E9EEE7);border-radius:0}
 .lj-ok .lj-okn{color:var(--botica,#1E4634)}
 .lj-bar{border-radius:0;background:var(--botica,#1E4634);box-shadow:0 12px 26px -12px rgba(38,48,42,.55)}
+
+/* ===== anatomia de rótulo (rodada combinada 28/12) ===== */
+.lj-label{margin:12px 0 4px;border-top:1px solid var(--line,rgba(38,48,42,.16))}
+.lj-label>div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line,rgba(38,48,42,.16))}
+.lj-label dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--salvia,#56685C);margin:0}
+.lj-label dd{margin:0;font-weight:600;color:var(--ink,#26302A);text-align:right}
+.lj-card .lj-pr b{font-variant-numeric:tabular-nums}
+.lj-order .lj-ot b,.lj-item .lj-ip{font-variant-numeric:tabular-nums}

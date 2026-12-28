@@ -96,7 +96,12 @@ function renderProducts(){
   var g=$('lj-grid'); if(!g)return;
   g.innerHTML=LJ_PRODUTOS.map(function(p){
     return '<article class="lj-card">'+
-    '<div class="lj-bd"><span class="lj-meta">'+esc(p.forma)+' · '+esc(p.tam)+'</span><h3>'+esc(p.nome)+'</h3>'+
+    '<div class="lj-bd"><h3>'+esc(p.nome)+'</h3>'+
+    '<dl class="lj-label">'+
+    '<div><dt>Forma farmacêutica</dt><dd>'+esc(p.forma)+'</dd></div>'+
+    '<div><dt>Quantidade</dt><dd>'+esc(p.tam)+'</dd></div>'+
+    '<div><dt>Conferência</dt><dd>Farmacêutico responsável</dd></div>'+
+    '</dl>'+
     '<p class="lj-desc">'+esc(p.desc)+'</p>'+
     '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro · preço de demonstração</span></div>'+
     '<button class="btn lj-add" type="button" data-lj-add="'+p.id+'">Adicionar ao carrinho</button></div></article>';

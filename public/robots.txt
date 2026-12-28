@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://drogalar.vercel.app/sitemap.xml
+Sitemap: https://seteliriosmanipulacao.vercel.app/sitemap.xml
