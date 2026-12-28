@@ -76,7 +76,7 @@
 .lj-drawer header b{font:800 20px/1.2 var(--fd,'Figtree',sans-serif);color:var(--ink,#26302A)}
 .lj-x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mut,#66796C);padding:4px 8px}
 .lj-items{flex:1;overflow:auto;padding:14px 20px;display:grid;gap:12px;align-content:start}
-.lj-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line,#D8DCD2);border-radius:12px;padding:10px}
+.lj-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line,#D8DCD2);border-radius:12px;padding:10px}
 .lj-item img{width:52px;height:64px;object-fit:contain;background:var(--mint,#E9EEE7);border-radius:8px}
 .lj-item h4{font-size:15px;line-height:1.3;color:var(--ink,#26302A)}
 .lj-item .lj-ip{font-size:14px;color:var(--gd,#1E4634);font-weight:700}

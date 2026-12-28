@@ -16,12 +16,12 @@
    são dermocosméticos e suplementos de prateleira.
    ========================================================== */
 var LJ_PRODUTOS=[
-  {id:'serum-antissinais', nome:'Sérum antissinais',           forma:'Sérum facial',        tam:'30 ml',       preco:89.90,  img:'/img/pote/serum-antissinais.webp', alt:'Frasco do Sérum antissinais Sete Lírios', desc:'Sérum manipulado com os ativos definidos para o seu tipo de pele, em textura leve e rótulo personalizado.'},
-  {id:'espuma-limpeza',    nome:'Espuma de limpeza facial',   forma:'Espuma',              tam:'100 ml',      preco:54.90,  img:'/img/pote/espuma-limpeza.webp', alt:'Frasco da Espuma de limpeza facial Sete Lírios', desc:'Limpeza facial com ativos definidos para pele oleosa, mista ou sensível, preparada sob medida.'},
-  {id:'colageno',          nome:'Colágeno hidrolisado',       forma:'Sachê ou cápsulas',   tam:'30 doses',    preco:119.90, img:'/img/pote/colageno.webp', alt:'Pote de Colágeno hidrolisado Sete Lírios', desc:'Peptídeos de colágeno em sachê ou cápsula, sem açúcar, no sabor que você preferir.'},
-  {id:'colageno-ii',       nome:'Colágeno tipo II não desnaturado', forma:'Cápsulas',      tam:'30 cápsulas', preco:94.90,  img:'/img/pote/colageno-ii.webp', alt:'Pote de Colágeno tipo II Sete Lírios', desc:'Colágeno tipo II em cápsulas, na apresentação padrão da farmácia.'},
-  {id:'creatina',          nome:'Creatina monohidratada',     forma:'Sachê ou cápsulas',   tam:'Dose personalizada', preco:79.90, img:'/img/pote/creatina.webp', alt:'Pote de Creatina monohidratada Sete Lírios', desc:'A farmácia ajusta a forma (sachê ou cápsula) e a quantidade conforme a orientação do seu nutricionista ou médico.'},
-  {id:'vitamina-c-zinco',  nome:'Vitamina C + zinco',         forma:'Cápsulas',            tam:'60 cápsulas', preco:64.90,  img:'/img/pote/vitamina-c-zinco.webp', alt:'Pote de Vitamina C + zinco Sete Lírios', desc:'Vitamina C e zinco em cápsulas, na apresentação padrão da farmácia.'}
+  {id:'serum-antissinais', nome:'Sérum antissinais',           forma:'Sérum facial',        tam:'30 ml',       preco:89.90, desc:'Sérum manipulado com os ativos definidos para o seu tipo de pele, em textura leve e rótulo personalizado.'},
+  {id:'espuma-limpeza',    nome:'Espuma de limpeza facial',   forma:'Espuma',              tam:'100 ml',      preco:54.90, desc:'Limpeza facial com ativos definidos para pele oleosa, mista ou sensível, preparada sob medida.'},
+  {id:'colageno',          nome:'Colágeno hidrolisado',       forma:'Sachê ou cápsulas',   tam:'30 doses',    preco:119.90, desc:'Peptídeos de colágeno em sachê ou cápsula, sem açúcar, no sabor que você preferir.'},
+  {id:'colageno-ii',       nome:'Colágeno tipo II não desnaturado', forma:'Cápsulas',      tam:'30 cápsulas', preco:94.90, desc:'Colágeno tipo II em cápsulas, na apresentação padrão da farmácia.'},
+  {id:'creatina',          nome:'Creatina monohidratada',     forma:'Sachê ou cápsulas',   tam:'Dose personalizada', preco:79.90, desc:'A farmácia ajusta a forma (sachê ou cápsula) e a quantidade conforme a orientação do seu nutricionista ou médico.'},
+  {id:'vitamina-c-zinco',  nome:'Vitamina C + zinco',         forma:'Cápsulas',            tam:'60 cápsulas', preco:64.90, desc:'Vitamina C e zinco em cápsulas, na apresentação padrão da farmácia.'}
 ];
 
 /* ==========================================================
@@ -70,7 +70,7 @@ var SECTIONS_HTML=
  '<label>Seu WhatsApp *<input type="tel" name="whats" autocomplete="tel" inputmode="tel" placeholder="(16) 90000-0000" required></label>'+
  '<label>E-mail <span>(opcional)</span><input type="email" name="email" autocomplete="email"></label>'+
  '<label>Foto ou PDF da receita<input type="file" name="receita" accept="image/*,.pdf"></label>'+
- '<p class="lj-hint">A foto da receita é enviada dentro da conversa do WhatsApp, na etapa seguinte — ela não fica salva neste site. Ao continuar, o WhatsApp abre com um resumo dos seus dados; basta anexar a foto da receita na conversa e enviar. Sua receita é usada só para o orçamento e o preparo. Não compartilhamos seus dados.</p>'+
+ '<p class="lj-hint">A foto da receita é enviada dentro da conversa do WhatsApp, na etapa seguinte — ela não fica salva neste site. Ao continuar, o WhatsApp abre com um resumo dos seus dados; basta anexar a foto da receita na conversa e enviar.</p>'+
  '<label>Observações <span>(opcional)</span><textarea name="obs" placeholder="Ex.: fórmula para 60 cápsulas, retirar na loja…"></textarea></label>'+
  '<label class="lj-lgpd"><input type="checkbox" name="lgpd" required><span>Autorizo a Sete Lírios a usar meus dados e a imagem da receita apenas para preparar o orçamento, conforme a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>. *</span></label>'+
  '<button class="btn dark" type="submit">Enviar pelo WhatsApp</button>'+
@@ -95,7 +95,7 @@ function mountSections(){
 function renderProducts(){
   var g=$('lj-grid'); if(!g)return;
   g.innerHTML=LJ_PRODUTOS.map(function(p){
-    return '<article class="lj-card"><div class="lj-ph"><img src="'+p.img.replace('.webp','-240.webp')+'" srcset="'+p.img.replace('.webp','-240.webp')+' 240w, '+p.img+' 480w" sizes="(min-width:820px) 350px, 45vw" alt="'+esc(p.alt||p.nome)+'" width="480" height="600" loading="lazy" decoding="async"></div>'+
+    return '<article class="lj-card">'+
     '<div class="lj-bd"><span class="lj-meta">'+esc(p.forma)+' · '+esc(p.tam)+'</span><h3>'+esc(p.nome)+'</h3>'+
     '<p class="lj-desc">'+esc(p.desc)+'</p>'+
     '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro · preço de demonstração</span></div>'+
@@ -165,7 +165,7 @@ function renderCart(){
     foot.innerHTML=''; return;
   }
   box.innerHTML=ids.map(function(id){var p=prod(id);
-    return '<div class="lj-item"><img src="'+p.img.replace('.webp','-240.webp')+'" alt="" width="240" height="300" loading="lazy" decoding="async">'+
+    return '<div class="lj-item">'+
     '<div><h4>'+esc(p.nome)+'</h4><span class="lj-ip">'+BRL.format(p.preco)+'</span><br>'+
     '<span class="lj-qty"><button type="button" data-lj-dec="'+id+'" aria-label="Diminuir">−</button><b>'+cart[id]+'</b><button type="button" data-lj-inc="'+id+'" aria-label="Aumentar">+</button></span> '+
     '<button class="lj-rm" type="button" data-lj-rm="'+id+'">remover</button></div>'+
