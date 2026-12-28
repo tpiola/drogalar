@@ -102,19 +102,16 @@ const POSTS=[
 ];
 const FAQ=[
  ['Fórmula manipulada é mais barata que a industrializada?','Depende do ativo e da dose. A vantagem da manipulação é juntar vários ativos em uma única cápsula, na dose da sua prescrição. Mande a receita e compare pelo orçamento.'],
- ['Posso tomar creatina e outras fórmulas junto?','Muitas combinações são comuns, mas quem define é o profissional que acompanha você. Na conferência, o farmacêutico verifica a receita e tira dúvidas pelo WhatsApp.'],
  ['Preciso de receita para manipular?','Depende do ativo. Vitaminas e suplementos podem ser preparados com orientação farmacêutica; medicamentos e fórmulas com hormônios exigem receita válida. Envie a sua pelo WhatsApp e o farmacêutico confere.'],
  ['Como peço um orçamento?','Monte sua lista no site ou envie a foto da receita pelo WhatsApp (16) 99244-0470. A equipe retorna com valor, prazo e forma de uso.'],
- ['Quanto tempo leva o preparo?','O prazo depende da fórmula e é informado no orçamento. Muitas fórmulas ficam prontas no mesmo dia.'],
  ['Vocês entregam?','Sim, em Franca. A taxa e o prazo de entrega são combinados no orçamento, conforme o bairro.'],
- ['Quais as formas de pagamento?','Pix, cartão de crédito, cartão de débito e dinheiro.'],
- ['A Sete Lírios também é drogaria e faz homeopatia?','Sim. Além da manipulação, temos homeopatia e itens de drogaria na loja da Av. Brasil, 815.']
+ ['Quais as formas de pagamento?','Pix, cartão de crédito, cartão de débito e dinheiro.']
 ];
 /* Vídeo do hero: banco de imagens Pexels (cottonbro studio — farmacêutico despejando pó de medicamento em balança). Substituir pela filmagem real do laboratório da farmácia. */
 const HERO_VIDEO='https://videos.pexels.com/video-files/8667844/8667844-hd_1366_720_25fps.mp4';
 const SLIDES=[
- {k:'Alta performance',t:['Sua fórmula de','<em>alta performance</em>','começa aqui.'],p:'Creatina, beta-alanina, magnésio e mais, manipulados na dose da sua prescrição no nosso laboratório em Franca.',a:['Enviar minha receita','wa'],b:['Ver desempenho físico','#o-performance'],img:'atleta/largada',op:'50% 40%',alt:'Atleta em posição de largada em estúdio escuro',bg:'#0a841c'},
- {k:'Treino e recuperação',t:['Treino pesado,','<em>recuperação</em>','na dose certa.'],p:'Magnésio, ômega 3 e fórmulas para o pós-treino, preparadas para você e conferidas pelo farmacêutico.',a:['Ver fórmulas','#o-performance'],b:['Falar com farmacêutico','wa2'],img:'atleta/halteres',op:'60% 35%',alt:'Homem treinando com halteres na academia',bg:'#0a841c'},
+ {k:'Alta performance',t:['Sua fórmula de','<em>alta performance</em>','começa aqui.'],p:'Creatina, beta-alanina, magnésio e mais, manipulados na dose da sua prescrição no nosso laboratório em Franca.',a:['Enviar minha receita','wa'],b:null,img:'atleta/largada',op:'50% 40%',alt:'Atleta em posição de largada em estúdio escuro',bg:'#0a841c'},
+ {k:'Treino e recuperação',t:['Treino pesado,','<em>recuperação</em>','na dose certa.'],p:'Magnésio, ômega 3 e fórmulas para o pós-treino, preparadas para você e conferidas pelo farmacêutico.',a:['Ver fórmulas','#o-performance'],b:null,img:'atleta/halteres',op:'60% 35%',alt:'Homem treinando com halteres na academia',bg:'#0a841c'},
  {k:'Manipulação individualizada',t:['Cada cápsula','pesada para','<em>uma pessoa só.</em>'],p:'Do ativo ao rótulo, toda fórmula passa pela conferência do farmacêutico no nosso laboratório.',a:['Como funciona','#receita'],b:null,img:'atleta/treino-maquina',op:'60% 30%',alt:'Homem treinando em aparelho de musculação',bg:'#0a841c'},
  {k:'Orçamento pelo WhatsApp',t:['Mande a foto','da receita','<em>no WhatsApp.</em>'],p:'O farmacêutico confere a fórmula e envia valor, prazo e forma de uso. Você só confirma se quiser.',a:['Enviar receita agora','wa'],b:null,img:'potes-real',op:'center 45%',alt:'Fórmulas manipuladas da Sete Lírios no balcão',bg:'#0a841c'}
 ];
@@ -129,13 +126,14 @@ function heroCar(){
     return '<a class="btn '+cls+'" href="'+x[1]+'">'+x[0]+ar+'</a>'};
   return '<section class="hcar" id="hcar" aria-roledescription="carrossel" aria-label="Destaques"><div class="hc-track" tabindex="0">'+SLIDES.map((s,i)=>{const h='h2';
     return '<article class="hc-slide'+(s.img?' ph':'')+(s.cls?' '+s.cls:'')+(i?'':' on')+'" style="--sbg:'+s.bg+'" aria-roledescription="slide" aria-label="'+(i+1)+' de '+SLIDES.length+'">'+(s.img?(()=>{const ps=picSet(s.img);return '<div class="photo" style="--op:'+(s.op||'center')+'">'+(i===0?'<video class="hv" autoplay muted loop playsinline preload="metadata" poster="'+ps[0]+'" src="'+HERO_VIDEO+'" onerror="this.remove()" aria-hidden="true"></video>':'')+'<img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 1000px, 100vw" alt="'+s.alt+'" width="1600" height="1067" '+(i?'loading="lazy" ':'fetchpriority="high" ')+'decoding="async"></div>'})():'')+'<div class="hc-txt"><span class="kick">'+s.k+'</span><'+h+'>'+s.t.map(x=>'<span>'+x+'</span>').join('')+'</'+h+'><p>'+s.p+'</p><div class="hc-cta">'+b(s.a,'')+b(s.b,'ghost')+'</div></div>'+heroArt(s)+'</article>'}).join('')+
-  '</div><button class="hc-nav prev" aria-label="Destaque anterior">‹</button><button class="hc-nav next" aria-label="Próximo destaque">›</button><div class="hc-dots" role="tablist" aria-label="Escolher destaque">'+SLIDES.map((s,i)=>'<button role="tab" aria-label="Destaque '+(i+1)+'"'+(i?'':' class="on" aria-selected="true"')+'></button>').join('')+'</div></section>';
+  '</div><button class="hc-nav prev" aria-label="Destaque anterior">‹</button><button class="hc-nav next" aria-label="Próximo destaque">›</button><div class="hc-dots" role="tablist" aria-label="Escolher destaque">'+SLIDES.map((s,i)=>'<button role="tab" aria-label="Destaque '+(i+1)+'"'+(i?'':' class="on" aria-selected="true"')+'><i></i></button>').join('')+'</div><div class="hc-chip">'+ico('truck')+'<span><b>Entrega rápida em Franca</b> · peça de manhã, receba hoje</span></div></section>';
 }
 const trust=()=>'<div class="trust"><div class="in">'+[
- ['<i class="st">5,0</i>','Nota 5,0 no Google','Avaliação dos clientes'],
- ['chat','Orçamento pelo WhatsApp','Envie a receita e receba em minutos'],
- ['flask','Conferência farmacêutica','Em todas as fórmulas'],
- ['truck','Entrega em Franca','Ou retire na Av. Brasil, 815']].map(t=>'<div class="tr">'+(t[0][0]==='<'?t[0]:'<i>'+ico(t[0])+'</i>')+'<div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>').join('')+'</div></div>';
+ ['<i class="st">5,0</i>','Nota 5,0 no Google','Avaliação dos clientes da farmácia'],
+ ['check','Conferência do farmacêutico','Em toda fórmula manipulada'],
+ ['flask','Laboratório próprio','Em Franca, na Av. Brasil, 815'],
+ ['card','Pagamento seguro','Pix e cartão tokenizado'],
+ ['shield','Receita com sigilo','Tratada conforme a LGPD']].map(t=>'<div class="tr">'+(t[0][0]==='<'?t[0]:'<i>'+ico(t[0])+'</i>')+'<div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>').join('')+'</div></div>';
 const dband=()=>'<div class="dband rv"><div class="in"><p><b>Entrega rápida em Franca</b> — fórmula pronta, motoboy a caminho: pedidos confirmados pela manhã saem no mesmo dia.</p><div class="dchips"><span>Retirada na Av. Brasil, 815</span><span>Entrega por bairro</span></div></div></div>';
 const circs=()=>'<div class="railw"><div class="circs">'+OBJ.map(o=>'<a class="circ" href="'+LK('o',o[0])+'"><span class="c">'+ico(o[5])+'</span><b>'+o[1].replace(' e recuperação','').replace(' e ossos','').replace(' e unhas','')+'</b></a>').join('')+'</div></div>';
 const OT=[['performance','Treino pesado','Performance','Creatina, beta-alanina, magnésio e mais.','#0a841c','#fff',['beta-alanina','creatina']],
@@ -146,9 +144,9 @@ const otiles=()=>'<div class="otiles rv">'+OT.map(o=>'<a class="ot" href="'+LK('
 const live=()=>{const st=shop();return '<a class="live js-wa rv" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div class="mid">Receita na mão? <i>Manda no zap.</i></div><div class="cd">'+statusHTML(st)+'</div><span class="go">Enviar receita →</span></a>'};
 const postCard=b=>'<a class="post" href="'+(LIVE?'/blog/':'#b-')+b.s+'"><div class="cv">'+ico(b.i)+'</div><div class="in"><small>'+esc(b.c)+'</small><h3>'+esc(b.t)+'</h3><p>'+esc(b.e)+'</p></div></a>';
 const faqHtml=()=>'<div class="faq">'+FAQ.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div>';
-const shead=(h,a,l,p)=>'<div class="shead">'+(p?'<span class="kick">'+p+'</span>':'')+'<h2>'+h+'</h2>'+(a?'<a href="'+a+'">'+(l||'Ver todos')+' →</a>':'')+'</div>';
-const rxSection=()=>`<section class="band" id="receita"><div class="wrap"><div class="rxbox rv"><div><span class="kick">Manipule sua receita</span><h2 style="margin:10px 0 20px">Da receita ao pote em <em>3 passos</em></h2><div class="steps"><div class="step"><i>1</i><div><b>Envie a foto da receita</b><span>Pelo WhatsApp, com todas as páginas legíveis.</span></div></div><div class="step"><i>2</i><div><b>Receba o orçamento</b><span>O farmacêutico confere a fórmula e envia valor, prazo e forma de uso.</span></div></div><div class="step"><i>3</i><div><b>Retire ou receba em casa</b><span>Pague por Pix, cartão ou dinheiro.</span></div></div></div><div class="hc-cta" style="margin-top:20px"><a class="btn wa js-wa" data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#">Enviar receita no WhatsApp<span class="ar" aria-hidden="true">→</span></a></div></div><figure class="pic"><img src="/img/laboratorio-real-480.webp" srcset="/img/laboratorio-real-480.webp 520w, /img/laboratorio-real.webp 1000w" sizes="(min-width:820px) 520px, 92vw" alt="Farmacêutica preparando cápsulas no laboratório da Sete Lírios" width="1000" height="2168" loading="lazy" decoding="async" style="object-position:center 45%"><figcaption>Nosso laboratório · Franca</figcaption></figure></div></div></section>`;
-const banners=()=>`<section class="band" style="padding-top:8px"><div class="wrap"><div class="bgrid rv">
+const shead=(h,a,l,p)=>'<div class="shead">'+(p?'<span class="kick"><svg class="klily" aria-hidden="true"><use href="#sl-lily"/></svg>'+p+'</span>':'')+'<h2>'+h+'</h2>'+(a?'<a href="'+a+'">'+(l||'Ver todos')+' →</a>':'')+'</div>';
+const rxSection=()=>`<section class="band" id="receita"><div class="wrap"><div class="rxbox rv"><div><span class="kick">Manipule sua receita</span><h2 style="margin:10px 0 20px">Da receita ao pote em <em>3 passos</em></h2><div class="steps"><div class="step"><i>1</i><div><b>Envie a foto da receita</b><span>Pelo WhatsApp, com todas as páginas legíveis.</span></div></div><div class="step"><i>2</i><div><b>Receba o orçamento</b><span>O farmacêutico confere a fórmula e envia valor, prazo e forma de uso.</span></div></div><div class="step"><i>3</i><div><b>Retire ou receba em casa</b><span>Pague por Pix, cartão ou dinheiro.</span></div></div></div><div class="hc-cta" style="margin-top:20px"><a class="btn wa js-wa" data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#">Enviar receita no WhatsApp<span class="ar" aria-hidden="true">→</span></a></div><p class="rxpriv">${ico('shield')}<span>Sua receita é usada só para o orçamento e o preparo. Não compartilhamos seus dados.</span></p></div><figure class="pic"><img src="/img/laboratorio-real-480.webp" srcset="/img/laboratorio-real-480.webp 520w, /img/laboratorio-real.webp 1000w" sizes="(min-width:820px) 520px, 92vw" alt="Farmacêutica preparando cápsulas no laboratório da Sete Lírios" width="1000" height="2168" loading="lazy" decoding="async" style="object-position:center 45%"><figcaption>Nosso laboratório · Franca</figcaption></figure></div></div></section>`;
+const banners=()=>`<section class="band" id="drogaria" style="padding-top:8px"><div class="wrap"><div class="bgrid rv">
  <a class="bn" href="#o-pele" style="--op:center 30%"><img src="/img/dermo-real-480.webp" srcset="/img/dermo-real-480.webp 520w, /img/dermo-real.webp 1000w" sizes="(min-width:820px) 700px, 92vw" alt="" width="1000" height="1778" loading="lazy" decoding="async"><b>Dermo <i>manipulado</i></b><span>Séruns, espumas e cremes com os ativos certos para a sua pele.</span><u>Ver cuidados com a pele →</u></a>
  <a class="bn js-route" href="#" style="--op:center 35%"><img src="/img/fachada-real-480.webp" srcset="/img/fachada-real-480.webp 520w, /img/fachada-real.webp 1000w" sizes="(min-width:820px) 700px, 92vw" alt="" width="1000" height="1421" loading="lazy" decoding="async"><b>Av. Brasil, <i>815</i></b><span>Manipulação, homeopatia e drogaria no mesmo endereço, na Vila Aparecida.</span><u>Como chegar →</u></a>
  <a class="bn tall" id="homeopatia" href="#drogaria"><img src="/img/loja-real-480.webp" srcset="/img/loja-real-480.webp 520w, /img/loja-real.webp 1000w" sizes="(min-width:820px) 560px, 92vw" alt="" width="1000" height="959" loading="lazy" decoding="async"><b>Homeopatia <i>e drogaria</i></b><span>Medicamentos homeopáticos, drogaria, higiene e bebê no mesmo endereço da manipulação.</span><u>Ver a loja →</u></a>
@@ -185,17 +183,12 @@ function home(){
   `<section class="band" id="objetivos"><div class="wrap"><div class="obw"><div><h1>Farmácia de manipulação</h1><h2>Os melhores manipulados para seus objetivos</h2><p>Fórmulas preparadas no nosso laboratório em Franca, na dose da sua prescrição.</p></div>${objCards()}</div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap">${shead('Manipulados mais buscados','#formulas')}<div class="camp rv">${campBox()}${rail(pk(TOP))}</div><p class="note">Ativos, doses e forma farmacêutica são definidos na prescrição ou com o farmacêutico; o valor é informado no orçamento.</p></div></section>
   ${brk('atleta/agachamento','50% 30%','Constância é o que transforma treino em resultado','Diga quando começou o pote e quantas doses usa por dia. A gente avisa no WhatsApp antes de acabar.',waBtn('Quero o lembrete','Olá! Quero receber lembrete de recompra da minha fórmula. Comecei o pote em: __ / uso __ doses por dia.'))}
-  <section class="band"><div class="wrap rv">${shead('Manipulados para desempenho físico','#o-performance')}${rail(F.filter(f=>f[2]==='performance'||f[2]==='energia'))}</div></section>
   ${banners()}
-  <section class="band" style="padding-top:0"><div class="wrap rv">${shead('Imunidade, sono e recuperação','#o-imunidade')}${rail(F.filter(f=>['imunidade','sono','articulacoes'].includes(f[2])))}</div></section>
-  ${rxSection()}
+    ${rxSection()}
   ${procSection()}
-  <section class="band" style="padding-top:0" id="drogaria"><div class="wrap rv">${shead('Pele, cabelo e saúde da mulher','#o-pele')}${rail(F.filter(f=>['pele','cabelo','mulher'].includes(f[2])))}</div></section>
-  ${brk('atleta/descanso','70% 40%','Recuperação também é treino','Sono e descanso de qualidade fazem parte da performance. Conheça as fórmulas para sono e recuperação.','<a class="btn" href="'+LK('o','sono')+'">Ver sono e recuperação<span class="ar" aria-hidden="true">→</span></a>')}
   ${quizSection()}
   <section class="band" style="padding-top:0"><div class="wrap"><div class="cons rv"><img src="/img/consultorio-real-480.webp" srcset="/img/consultorio-real-480.webp 520w, /img/consultorio-real.webp 1000w" sizes="(min-width:1100px) 560px, 92vw" alt="Consultório farmacêutico da Sete Lírios" width="1000" height="1762" loading="lazy" decoding="async" style="object-position:center 40%"><div><span class="kick">Consultório farmacêutico</span><h2 style="margin:10px 0 14px">Fale com quem prepara a sua fórmula</h2><p style="color:var(--mut)">Dúvida sobre dose, horário ou como combinar com o treino? Na loja tem consultório farmacêutico, e pelo WhatsApp você conversa com a equipe que confere cada fórmula.</p><div class="chips"><span>Orientação sobre uso</span><span>Conferência da receita</span><span>Ajuste de forma farmacêutica</span></div><div class="hc-cta" style="margin-top:20px"><a class="btn js-wa" data-m="Olá! Quero falar com o farmacêutico da Sete Lírios." href="#">Falar com o farmacêutico<span class="ar" aria-hidden="true">→</span></a></div></div></div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap rv"><div class="revs"><div style="display:flex;align-items:center;gap:14px"><span class="score">5,0</span><div><div class="stars" style="font-size:20px">★★★★★</div><b>no Google</b></div></div><div><h3 style="font-size:20px;margin-bottom:10px">O que os clientes destacam</h3><div class="chips"><span>Qualidade das fórmulas</span><span>Bom preço</span><span>Ótimo atendimento</span><span>Entrega rápida</span><span>Farmacêutico atencioso</span></div></div><a class="btn dark" href="https://maps.google.com/?cid=5423862063795385054" target="_blank" rel="noopener">Ler as avaliações</a></div></div></section>
-  ${brk('atleta/treino-feminino','62% 30%','Cuidado em cada fase, dentro e fora do treino','Fórmulas para a saúde da mulher, pele, cabelo e unhas, preparadas com orientação farmacêutica.','<a class="btn" href="'+LK('o','mulher')+'">Ver saúde da mulher<span class="ar" aria-hidden="true">→</span></a>',1)}
   <section class="band" style="padding-top:0"><div class="wrap rv">${shead('Blog Sete Lírios','#blog')}<div class="posts">${POSTS.map(postCard).join('')}</div></div></section>
   ${seoText()}
   <section class="band" id="duvidas" style="padding-top:0"><div class="wrap rv" style="max-width:900px">${shead('Dúvidas frequentes')}${faqHtml()}</div></section>`;
@@ -287,18 +280,18 @@ function initHero(){
   const T=C.querySelector('.hc-track'),Sl=[...T.children],D=[...C.querySelectorAll('.hc-dots button')];
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=6000;let cur=0,tm=null,paused=false;
   C.style.setProperty('--hcd',DUR+'ms');
-  const set=i=>{cur=i;Sl.forEach((s,k)=>s.classList.toggle('on',k===i));D.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i);if(k===i){d.style.animation='none';void d.offsetWidth;d.style.animation=''}})};
-  const go=i=>{i=(i+Sl.length)%Sl.length;T.scrollTo({left:Sl[i].offsetLeft-T.offsetLeft,behavior:RM?'auto':'smooth'})};
+  const set=i=>{cur=i;Sl.forEach((sl,k)=>{sl.classList.toggle('on',k===i);const v=sl.querySelector('video');if(v){if(k===i){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}});D.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i)})};
   const arm=()=>{clearTimeout(tm);if(RM||paused)return;tm=setTimeout(()=>go(cur+1),DUR)};
-  C.classList.remove('pz');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){set(Sl.indexOf(e.target));arm()}}),{root:T,threshold:[.6]});
-  Sl.forEach(s=>io.observe(s));
+  const go=i=>{set((i+Sl.length)%Sl.length);arm()};
   C.querySelector('.prev').onclick=()=>go(cur-1);C.querySelector('.next').onclick=()=>go(cur+1);D.forEach((d,i)=>d.onclick=()=>go(i));
   const pause=v=>{paused=v;C.classList.toggle('paused',v);v?clearTimeout(tm):arm()};
   C.addEventListener('mouseenter',()=>pause(true));C.addEventListener('mouseleave',()=>pause(false));C.addEventListener('focusin',()=>pause(true));C.addEventListener('focusout',()=>pause(false));
-  T.addEventListener('touchstart',()=>clearTimeout(tm),{passive:true});T.addEventListener('touchend',()=>arm(),{passive:true});
+  let sx=null;
+  T.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;clearTimeout(tm)},{passive:true});
+  T.addEventListener('touchend',e=>{if(sx===null){arm();return}const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>42)go(cur+(dx<0?1:-1));else arm()},{passive:true});
   T.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
   document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(tm):arm());
-  if(RM)C.classList.add('paused');arm();
+  if(RM)C.classList.add('paused');set(0);arm();
 }
 function initRails(){V.querySelectorAll('.rail,.circs').forEach(r=>{const w=r.parentElement.classList.contains('railw')?r.parentElement:null;let box=w;if(!box){box=document.createElement('div');box.className='railw';r.before(box);box.append(r)}if(box.querySelector('.rnav'))return;const p=document.createElement('button'),n=document.createElement('button');p.className='rnav p';n.className='rnav n';p.textContent='‹';n.textContent='›';p.setAttribute('aria-label','Anteriores');n.setAttribute('aria-label','Próximos');box.append(p,n);const st=()=>{p.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};p.onclick=()=>r.scrollBy({left:-r.clientWidth*.9});n.onclick=()=>r.scrollBy({left:r.clientWidth*.9});r.addEventListener('scroll',st,{passive:true});st()})}
 function initReveal(){V.querySelectorAll('.rv').forEach(r=>r.querySelectorAll('.card,.post,.ot,.step,.pstep').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,7))));V.querySelectorAll('.circs .circ').forEach((c,i)=>c.style.setProperty('--i',i));const els=V.querySelectorAll('.rv:not(.in),.shead:not(.in),.circs:not(.in),.brk:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
@@ -354,10 +347,16 @@ document.addEventListener('keydown',e=>{const tb=e.target.closest&&e.target.clos
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let tk=0;const f=()=>{tk=0;const hc=document.getElementById('hcar');if(!hc)return;const r=hc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const y=(Math.max(0,-r.top)*.12).toFixed(1);hc.querySelectorAll('.hc-slide .photo').forEach(m=>{m.style.transform='translateY('+y+'px) scale(1.1)'})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(f)},{passive:true});addEventListener('load',f)})();
 /* cabeçalho compacto e voltar ao topo */
 (()=>{const hd=document.querySelector('header'),tt=document.getElementById('totop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY;hd.classList.toggle('sc',y>40);tt.classList.toggle('on',y>900)})},{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();
+(()=>{const B=document.getElementById('sBtn'),F=document.getElementById('sForm');if(!B||!F)return;const I=document.getElementById('sInput');
+const setO=o=>{F.classList.toggle('open',o);B.setAttribute('aria-expanded',String(o));if(o)setTimeout(()=>I.focus(),40)};
+B.addEventListener('click',()=>setO(!F.classList.contains('open')));
+I.addEventListener('keydown',e=>{if(e.key==='Escape')setO(false)});
+document.addEventListener('click',e=>{if(F.classList.contains('open')&&!F.contains(e.target)&&!B.contains(e.target))setO(false)});
+F.addEventListener('submit',()=>setO(false));window.addEventListener('hashchange',()=>setO(false));})();
 document.getElementById('sForm').onsubmit=e=>{e.preventDefault();S.q=document.getElementById('sInput').value.trim();if(!S.q)return;if(location.hash==='#busca')route();else location.hash='busca'};
-document.getElementById('payi').innerHTML=['pix','credito','debito','dinheiro'].map(payTile).join('');
+const py=document.getElementById('payi');if(py)py.innerHTML=['pix','credito','debito','dinheiro'].map(payTile).join('');
 document.getElementById('legal').innerHTML='<span>'+esc([LEGAL.fantasia,LEGAL.razao,LEGAL.cnpj&&'CNPJ '+LEGAL.cnpj,LEGAL.end,LEGAL.rt&&'Farmacêutico responsável: '+LEGAL.rt+(LEGAL.crf?' · CRF-SP '+LEGAL.crf:''),LEGAL.afe&&'AFE '+LEGAL.afe].filter(Boolean).join(' · '))+'</span><span>As informações deste site não substituem consulta, diagnóstico ou prescrição de profissional habilitado. Não se automedique. Imagens ilustrativas.</span><span><a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a> · <a href="#info-farmaceutica">Informações farmacêuticas</a></span>';
-const wz=document.getElementById('waze');wz.href='https://waze.com/ul?ll='+GEO+'&navigate=yes';wz.target='_blank';wz.rel='noopener';
+const wz=document.getElementById('waze');if(wz)wz.href='https://waze.com/ul?ll='+GEO+'&navigate=yes';wz.target='_blank';wz.rel='noopener';
 
 const PATHMAP={formula:'f-',objetivo:'o-',blog:'b-'},PAGESEG=['termos','privacidade','info-farmaceutica'];
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;
@@ -374,8 +373,8 @@ function setMeta(h){if(!LIVE)return;const base=location.origin;let path='/';
   else if(d&&o)d.content=o[1]+': fórmulas manipuladas para '+o[2].toLowerCase()+'. Farmácia de manipulação Sete Lírios em Franca/SP, orçamento pelo WhatsApp.'}
 window.addEventListener('hashchange',go);
 window.TZ={POSTS,FAQ,F,OBJ};
-document.getElementById('fobj').innerHTML=OBJ.map(o=>'<li><a href="'+LK('o',o[0])+'">'+esc(o[1])+'</a></li>').join('');
-document.getElementById('ftop').innerHTML=TOP.slice(0,8).map(i=>'<li><a href="'+LK('f',i)+'">'+esc(BY[i][1])+'</a></li>').join('');
+const fo=document.getElementById('fobj');if(fo)fo.innerHTML=OBJ.map(o=>'<li><a href="'+LK('o',o[0])+'">'+esc(o[1])+'</a></li>').join('');
+const ft=document.getElementById('ftop');if(ft)ft.innerHTML=TOP.slice(0,8).map(i=>'<li><a href="'+LK('f',i)+'">'+esc(BY[i][1])+'</a></li>').join('');
 tick();setInterval(tick,60000);
 paintQ();route();
 }
