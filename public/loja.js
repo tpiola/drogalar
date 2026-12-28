@@ -60,7 +60,7 @@ var SECTIONS_HTML=
  '<section class="band" id="loja" style="padding-top:0"><div class="wrap rv"><div class="shead"><h2>Loja Sete Lírios</h2>'+
  '<p class="lj-sub">Produtos de prateleira, sem receita: dermocosméticos e suplementos com preço, para comprar aqui no site e retirar na loja ou receber em Franca. As fórmulas sob prescrição continuam pelo orçamento, sem preço no site, na seção Envie sua receita.</p></div>'+
  '<div class="lj-grid" id="lj-grid"></div>'+
- '<p class="lj-note">Preços e taxas de entrega desta página são valores de demonstração, até a farmácia publicar a tabela oficial. <a class="lj-orders-link" href="#meus-pedidos">Ver meus pedidos</a></p>'+
+ '<p class="lj-note">Loja em fase de lançamento: valores e taxas serão confirmados pela farmácia na ativação.</p>'+
  '</div></section>'+
  '<section class="band" id="enviar-receita" style="padding-top:0"><div class="wrap rv"><div class="shead"><h2>Envie sua receita</h2>'+
  '<p class="lj-sub">Fórmula sob prescrição não tem preço no site: você envia a receita, o farmacêutico confere e responde com o orçamento, sem custo e sem compromisso.</p></div>'+
@@ -88,6 +88,7 @@ function mountSections(){
       while(tmp.firstChild)faq.parentNode.insertBefore(tmp.firstChild,faq);}
   }
   renderProducts(); renderOrders();
+  if(window.SLReveal){SLReveal.scan();setTimeout(SLReveal.force,1200)}
 }
 
 /* ---------------- produtos ---------------- */
