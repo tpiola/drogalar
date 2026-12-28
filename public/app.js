@@ -57,9 +57,12 @@ const objOf=id=>OBJ.find(o=>o[0]===id);
 const TOP=['creatina','beta-alanina','magnesio-dimalato','coq10','composto-imunidade','d3-k2','magnesio-treonato','colageno','biotina','serum-antissinais'];
 
 /* pote gerado: estética esportiva (preto + faixa lima) para treino; branco + faixa verde para o resto */
+/* fotos reais da farmácia (laboratório, balcão e loja) no lugar dos potes ilustrados */
+const REALF={pele:'dermo-real',cabelo:'dermo-real',performance:'potes-real',energia:'potes-real',articulacoes:'potes-real',imunidade:'capsulas-real',sono:'capsulas-real',mulher:'loja-real'};
+const REALA={'potes-real':'Potes de fórmulas manipuladas da Sete Lírios','capsulas-real':'Cápsulas manipuladas no laboratório da Sete Lírios','dermo-real':'Dermocosméticos manipulados da Sete Lírios','loja-real':'Interior da farmácia Sete Lírios'};
 function jar(f,cls){
-  const big=/\b(j1|big)\b/.test(cls||''),eager=/\bj[123]\b/.test(cls||'');
-  return '<img class="pot '+(cls||'')+'" src="/img/pote/'+f[0]+'-240.webp" srcset="/img/pote/'+f[0]+'-240.webp 240w, /img/pote/'+f[0]+'.webp 480w" sizes="'+(big?'(min-width:820px) 300px, 50vw':'(min-width:820px) 180px, 40vw')+'" alt="'+esc(f[1])+', embalagem Sete Lírios (imagem ilustrativa)" width="240" height="300" '+(eager?(/\bj1\b/.test(cls)?'fetchpriority="high" ':''):'loading="lazy" ')+'decoding="async">';
+  const big=/\b(j1|big)\b/.test(cls||''),eager=/\bj[123]\b/.test(cls||''),ph=REALF[f[2]]||'potes-real';
+  return '<img class="pot '+(cls||'')+'" src="/img/'+ph+'-480.webp" srcset="/img/'+ph+'-480.webp 520w, /img/'+ph+'.webp 1000w" sizes="'+(big?'(min-width:820px) 300px, 50vw':'(min-width:820px) 180px, 40vw')+'" alt="'+REALA[ph]+'" width="240" height="300" '+(eager?(/\bj1\b/.test(cls)?'fetchpriority="high" ':''):'loading="lazy" ')+'decoding="async">';
 }
 
 /* lista de orçamento */
@@ -85,10 +88,11 @@ function shop(){const n=nowSP(),t=n.h*3600+n.m*60+n.s,td=HOURS[n.d];
   if(t>=td[1]*3600&&t<td[2]*3600)return{open:1,left:td[2]*3600-t,txt:'Aberto · fecha em',until:td[2]};
   let d=n.d,add=0;if(t>=td[2]*3600){d=(d+1)%7;add=86400-t}else{add=-t}
   const nx=HOURS[d];return{open:0,left:add+nx[1]*3600,txt:'Fechado · abre em',until:nx[1]}}
-const dg=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=v=>String(v).padStart(2,'0');return '<span class="dg" aria-hidden="true"><span>'+p(Math.min(h,99))+'</span><i>:</i><span>'+p(m)+'</span><i>:</i><span>'+p(x)+'</span></span>'};
+const statusTxt=st=>st.open?('Aberto agora · hoje até às '+st.until+'h'):('Fechado agora · abre às '+st.until+'h');
+const statusHTML=st=>'<span class="st"><i class="dot'+(st.open?' on':'')+'"></i>'+statusTxt(st)+'</span>';
 function tick(){const st=shop();
-  const c=document.getElementById('clock');if(c)c.innerHTML='<i class="dot'+(st.open?' on':'')+'"></i><b>'+st.txt+'</b>'+dg(st.left)+'<span class="pill">Enviar receita →</span>';
-  document.querySelectorAll('[data-live]').forEach(e=>{e.querySelector('.dg').outerHTML=dg(st.left);const s=e.querySelector('small');if(s)s.textContent=st.open?'Fecha em':'Abre em'})}
+  const c=document.getElementById('clock');if(c)c.innerHTML='<i class="dot'+(st.open?' on':'')+'"></i><b>'+statusTxt(st)+'</b><span class="pill">Enviar receita →</span>';
+  document.querySelectorAll('[data-live]').forEach(e=>{const cd=e.querySelector('.cd');if(cd)cd.innerHTML=statusHTML(st)})}
 
 /* conteúdo */
 const POSTS=[
@@ -106,6 +110,8 @@ const FAQ=[
  ['Quais as formas de pagamento?','Pix, cartão de crédito, cartão de débito e dinheiro.'],
  ['A Sete Lírios também é drogaria e faz homeopatia?','Sim. Além da manipulação, temos homeopatia e itens de drogaria na loja da Av. Brasil, 815.']
 ];
+/* Vídeo do hero: banco de imagens Pexels (cottonbro studio — farmacêutico despejando pó de medicamento em balança). Substituir pela filmagem real do laboratório da farmácia. */
+const HERO_VIDEO='https://videos.pexels.com/video-files/8667844/8667844-hd_1366_720_25fps.mp4';
 const SLIDES=[
  {k:'Alta performance',t:['Sua fórmula de','<em>alta performance</em>','começa aqui.'],p:'Creatina, beta-alanina, magnésio e mais, manipulados na dose da sua prescrição no nosso laboratório em Franca.',a:['Enviar minha receita','wa'],b:['Ver desempenho físico','#o-performance'],img:'atleta/largada',op:'50% 40%',alt:'Atleta em posição de largada em estúdio escuro',bg:'#0a841c'},
  {k:'Treino e recuperação',t:['Treino pesado,','<em>recuperação</em>','na dose certa.'],p:'Magnésio, ômega 3 e fórmulas para o pós-treino, preparadas para você e conferidas pelo farmacêutico.',a:['Ver fórmulas','#o-performance'],b:['Falar com farmacêutico','wa2'],img:'atleta/halteres',op:'60% 35%',alt:'Homem treinando com halteres na academia',bg:'#0a841c'},
@@ -122,7 +128,7 @@ function heroCar(){
     if(x[1]==='route')return '<a class="btn '+cls+' js-route" href="#">'+x[0]+ar+'</a>';
     return '<a class="btn '+cls+'" href="'+x[1]+'">'+x[0]+ar+'</a>'};
   return '<section class="hcar" id="hcar" aria-roledescription="carrossel" aria-label="Destaques"><div class="hc-track" tabindex="0">'+SLIDES.map((s,i)=>{const h='h2';
-    return '<article class="hc-slide'+(s.img?' ph':'')+(s.cls?' '+s.cls:'')+(i?'':' on')+'" style="--sbg:'+s.bg+'" aria-roledescription="slide" aria-label="'+(i+1)+' de '+SLIDES.length+'">'+(s.img?(()=>{const ps=picSet(s.img);return '<div class="photo" style="--op:'+(s.op||'center')+'"><img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 1000px, 100vw" alt="'+s.alt+'" width="1600" height="1067" '+(i?'loading="lazy" ':'fetchpriority="high" ')+'decoding="async"></div>'})():'')+'<div class="hc-txt"><span class="kick">'+s.k+'</span><'+h+'>'+s.t.map(x=>'<span>'+x+'</span>').join('')+'</'+h+'><p>'+s.p+'</p><div class="hc-cta">'+b(s.a,'')+b(s.b,'ghost')+'</div></div>'+heroArt(s)+'</article>'}).join('')+
+    return '<article class="hc-slide'+(s.img?' ph':'')+(s.cls?' '+s.cls:'')+(i?'':' on')+'" style="--sbg:'+s.bg+'" aria-roledescription="slide" aria-label="'+(i+1)+' de '+SLIDES.length+'">'+(s.img?(()=>{const ps=picSet(s.img);return '<div class="photo" style="--op:'+(s.op||'center')+'">'+(i===0?'<video class="hv" autoplay muted loop playsinline preload="metadata" poster="'+ps[0]+'" src="'+HERO_VIDEO+'" onerror="this.remove()" aria-hidden="true"></video>':'')+'<img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 1000px, 100vw" alt="'+s.alt+'" width="1600" height="1067" '+(i?'loading="lazy" ':'fetchpriority="high" ')+'decoding="async"></div>'})():'')+'<div class="hc-txt"><span class="kick">'+s.k+'</span><'+h+'>'+s.t.map(x=>'<span>'+x+'</span>').join('')+'</'+h+'><p>'+s.p+'</p><div class="hc-cta">'+b(s.a,'')+b(s.b,'ghost')+'</div></div>'+heroArt(s)+'</article>'}).join('')+
   '</div><button class="hc-nav prev" aria-label="Destaque anterior">‹</button><button class="hc-nav next" aria-label="Próximo destaque">›</button><div class="hc-dots" role="tablist" aria-label="Escolher destaque">'+SLIDES.map((s,i)=>'<button role="tab" aria-label="Destaque '+(i+1)+'"'+(i?'':' class="on" aria-selected="true"')+'></button>').join('')+'</div></section>';
 }
 const trust=()=>'<div class="trust"><div class="in">'+[
@@ -130,13 +136,14 @@ const trust=()=>'<div class="trust"><div class="in">'+[
  ['chat','Orçamento pelo WhatsApp','Envie a receita e receba em minutos'],
  ['flask','Conferência farmacêutica','Em todas as fórmulas'],
  ['truck','Entrega em Franca','Ou retire na Av. Brasil, 815']].map(t=>'<div class="tr">'+(t[0][0]==='<'?t[0]:'<i>'+ico(t[0])+'</i>')+'<div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>').join('')+'</div></div>';
+const dband=()=>'<div class="dband rv"><div class="in"><p><b>Entrega rápida em Franca</b> — fórmula pronta, motoboy a caminho: pedidos confirmados pela manhã saem no mesmo dia.</p><div class="dchips"><span>Retirada na Av. Brasil, 815</span><span>Entrega por bairro</span></div></div></div>';
 const circs=()=>'<div class="railw"><div class="circs">'+OBJ.map(o=>'<a class="circ" href="'+LK('o',o[0])+'"><span class="c">'+ico(o[5])+'</span><b>'+o[1].replace(' e recuperação','').replace(' e ossos','').replace(' e unhas','')+'</b></a>').join('')+'</div></div>';
 const OT=[['performance','Treino pesado','Performance','Creatina, beta-alanina, magnésio e mais.','#0a841c','#fff',['beta-alanina','creatina']],
  ['energia','Disposição','Energia e foco','Para render no treino e no dia a dia.','#dff2e0','#0d5a17',['rhodiola','coq10']],
  ['imunidade','Defesas em dia','Imunidade','Para não parar a rotina de treinos.','#f6efdc','#5e4313',['d3-k2','composto-imunidade']],
  ['sono','Descanso que rende','Sono e recuperação','A recuperação também é treino.','#e2f0f0','#14484b',['l-teanina','magnesio-treonato']]];
 const otiles=()=>'<div class="otiles rv">'+OT.map(o=>'<a class="ot" href="'+LK('o',o[0])+'" style="--tb:'+o[4]+';--tc:'+o[5]+'"><div><small>'+o[1]+'</small><b>'+o[2]+'</b><p>'+o[3]+'</p><u>Ver fórmulas →</u></div><div class="jj" aria-hidden="true">'+pk(o[6]).map(f=>jar(f)).join('')+'</div></a>').join('')+'</div>';
-const live=()=>{const st=shop();return '<a class="live js-wa rv" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div class="mid">Receita na mão? <i>Manda no zap.</i></div><div class="cd"><small>'+(st.open?'Fecha em':'Abre em')+'</small>'+dg(st.left)+'</div><span class="go">Enviar receita →</span></a>'};
+const live=()=>{const st=shop();return '<a class="live js-wa rv" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div class="mid">Receita na mão? <i>Manda no zap.</i></div><div class="cd">'+statusHTML(st)+'</div><span class="go">Enviar receita →</span></a>'};
 const postCard=b=>'<a class="post" href="'+(LIVE?'/blog/':'#b-')+b.s+'"><div class="cv">'+ico(b.i)+'</div><div class="in"><small>'+esc(b.c)+'</small><h3>'+esc(b.t)+'</h3><p>'+esc(b.e)+'</p></div></a>';
 const faqHtml=()=>'<div class="faq">'+FAQ.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div>';
 const shead=(h,a,l,p)=>'<div class="shead">'+(p?'<span class="kick">'+p+'</span>':'')+'<h2>'+h+'</h2>'+(a?'<a href="'+a+'">'+(l||'Ver todos')+' →</a>':'')+'</div>';
@@ -168,15 +175,15 @@ function paintQuiz(){const b=document.getElementById('qb');if(!b)return;b.innerH
 const OC={performance:'#0a841c',energia:'#3f9a1f',imunidade:'#1a7a52',sono:'#245f7a',articulacoes:'#2b6c6c',pele:'#8a6a2c',cabelo:'#7a5a24',mulher:'#7c3a62'};
 const OPH={performance:'atleta/anilha',energia:'atleta/halteres',imunidade:'atleta/abdomen',sono:'atleta/descanso',articulacoes:'atleta/agachamento',pele:'dermo-real',cabelo:'potes-real',mulher:'atleta/treino-feminino'};
 const objCards=()=>'<div class="railw"><div class="objs">'+OBJ.map(o=>{const ps=picSet(OPH[o[0]]);return '<a class="obj" href="'+LK('o',o[0])+'"><img class="obg" src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:1100px) 240px, 62vw" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="t">'+esc(o[1])+'</span><span class="s"><span>'+esc(o[2])+'</span><b aria-hidden="true">→</b></span></a>'}).join('')+'</div></div>';
-const campBox=()=>{const st=shop();return '<a class="cbox js-wa" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div><span class="lb">Atendimento hoje</span><b>Receita na mão?</b></div><div class="cd"><small>'+(st.open?'Fecha em':'Abre em')+'</small>'+dg(st.left)+'</div><span class="go">Enviar receita no WhatsApp</span></a>'};
+const campBox=()=>{const st=shop();return '<a class="cbox js-wa" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div><span class="lb">Atendimento hoje</span><b>Receita na mão?</b></div><div class="cd">'+statusHTML(st)+'</div><span class="go">Enviar receita no WhatsApp</span></a>'};
 
 const brk=(img,op,h,p,cta,r)=>{const ps=picSet(img);return '<section class="brk'+(r?' r':'')+'" style="--op:'+op+'"><img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="in"><div class="bx"><h2>'+h+'</h2><p>'+p+'</p><div class="hc-cta">'+cta+'</div></div></div></section>'};
 const waBtn=(t,m,cls)=>'<a class="btn '+(cls||'')+' js-wa" data-m="'+m+'" href="#">'+t+'<span class="ar" aria-hidden="true">→</span></a>';
 const seoText=()=>`<section class="band" style="padding-top:10px"><div class="wrap seo"><h2>Farmácia de manipulação em Franca/SP</h2><div class="cols"><div><p>A Sete Lírios é uma farmácia de manipulação, homeopatia e drogaria na Av. Brasil, 815, sala 2, Vila Aparecida, em Franca/SP. As fórmulas são preparadas no laboratório próprio da loja, uma a uma, a partir da prescrição do médico ou nutricionista e com conferência do farmacêutico.</p><p>Para quem treina, manipulamos fórmulas de creatina, beta-alanina, magnésio, coenzima Q10, ômega 3 e vitaminas, na dose e na forma farmacêutica indicadas: cápsula, sachê, gotas ou líquido. Também preparamos dermocosméticos, fórmulas para cabelo e unhas e fórmulas para a saúde da mulher.</p></div><div><h3>Como fazer o pedido</h3><ul><li>Envie a foto da receita pelo WhatsApp (16) 99244-0470.</li><li>Receba valor, prazo e forma de uso conferidos pelo farmacêutico.</li><li>Retire na loja ou receba em Franca, pagando por Pix, cartão ou dinheiro.</li></ul><h3>Horário de atendimento</h3><p>Segunda a sábado, das 8h às 20h. Domingo, das 9h às 12h.</p></div></div></div></section>`;
 function home(){
-  return heroCar()+trust()+
+  return heroCar()+dband()+trust()+
   `<section class="band" id="objetivos"><div class="wrap"><div class="obw"><div><h1>Farmácia de manipulação</h1><h2>Os melhores manipulados para seus objetivos</h2><p>Fórmulas preparadas no nosso laboratório em Franca, na dose da sua prescrição.</p></div>${objCards()}</div></div></section>
-  <section class="band" style="padding-top:0"><div class="wrap">${shead('Manipulados mais buscados','#formulas')}<div class="camp rv">${campBox()}${rail(pk(TOP))}</div><p class="note">Imagens ilustrativas. Ativos, doses e forma farmacêutica são definidos na prescrição ou com o farmacêutico; o valor é informado no orçamento.</p></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">${shead('Manipulados mais buscados','#formulas')}<div class="camp rv">${campBox()}${rail(pk(TOP))}</div><p class="note">Ativos, doses e forma farmacêutica são definidos na prescrição ou com o farmacêutico; o valor é informado no orçamento.</p></div></section>
   ${brk('atleta/agachamento','50% 30%','Constância é o que transforma treino em resultado','Diga quando começou o pote e quantas doses usa por dia. A gente avisa no WhatsApp antes de acabar.',waBtn('Quero o lembrete','Olá! Quero receber lembrete de recompra da minha fórmula. Comecei o pote em: __ / uso __ doses por dia.'))}
   <section class="band"><div class="wrap rv">${shead('Manipulados para desempenho físico','#o-performance')}${rail(F.filter(f=>f[2]==='performance'||f[2]==='energia'))}</div></section>
   ${banners()}
@@ -197,7 +204,7 @@ function listing(o,q){
   let items=F,t='Todas as fórmulas',d='Monte sua lista e receba o orçamento pelo WhatsApp.';
   if(o){items=F.filter(f=>f[2]===o[0]);t=o[1];d=o[2]+'. Fórmulas preparadas conforme a prescrição ou a orientação do farmacêutico.'}
   if(q){const k=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');items=F.filter(f=>(f[1]+' '+objOf(f[2])[1]+' '+f[7]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(k));t='Busca: '+q;d=items.length+' resultado(s).'}
-  return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#inicio">Início</a> / ${esc(t)}</div><h1 style="font-size:clamp(38px,4.6vw,58px)">${esc(t)}</h1><p style="color:var(--mut);margin:10px 0 24px">${esc(d)}</p>${items.length?'<h2 class="sr">'+items.length+' fórmulas em '+esc(t)+'</h2><div class="grid">'+items.map(card).join('')+'</div>':'<p>Não encontrou? <a class="js-wa" style="color:var(--g)" data-m="Olá! Vim pelo site e procuro: '+esc(q||'')+'" href="#">Pergunte no WhatsApp</a>: manipulamos muitas outras fórmulas.</p>'}<p class="note">Imagens ilustrativas. Valor, dose e forma farmacêutica definidos no orçamento, conforme a prescrição.</p></div></section>`+(o?rxSection():'');
+  return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#inicio">Início</a> / ${esc(t)}</div><h1 style="font-size:clamp(38px,4.6vw,58px)">${esc(t)}</h1><p style="color:var(--mut);margin:10px 0 24px">${esc(d)}</p>${items.length?'<h2 class="sr">'+items.length+' fórmulas em '+esc(t)+'</h2><div class="grid">'+items.map(card).join('')+'</div>':'<p>Não encontrou? <a class="js-wa" style="color:var(--g)" data-m="Olá! Vim pelo site e procuro: '+esc(q||'')+'" href="#">Pergunte no WhatsApp</a>: manipulamos muitas outras fórmulas.</p>'}<p class="note">Valor, dose e forma farmacêutica definidos no orçamento, conforme a prescrição.</p></div></section>`+(o?rxSection():'');
 }
 
 function tabsFor(f){const o=objOf(f[2]);
@@ -343,6 +350,8 @@ document.addEventListener('keydown',e=>{const tb=e.target.closest&&e.target.clos
 })();
 
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let tk=0;const f=()=>{tk=0;const vh=innerHeight;document.querySelectorAll('.brk').forEach(b=>{const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;b.style.setProperty('--py',(c*-60).toFixed(1)+'px')})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(f)},{passive:true});addEventListener('load',f)})();
+/* parallax leve da mídia do hero (transform apenas, com rAF) */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let tk=0;const f=()=>{tk=0;const hc=document.getElementById('hcar');if(!hc)return;const r=hc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const y=(Math.max(0,-r.top)*.12).toFixed(1);hc.querySelectorAll('.hc-slide .photo').forEach(m=>{m.style.transform='translateY('+y+'px) scale(1.1)'})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(f)},{passive:true});addEventListener('load',f)})();
 /* cabeçalho compacto e voltar ao topo */
 (()=>{const hd=document.querySelector('header'),tt=document.getElementById('totop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY;hd.classList.toggle('sc',y>40);tt.classList.toggle('on',y>900)})},{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();
 document.getElementById('sForm').onsubmit=e=>{e.preventDefault();S.q=document.getElementById('sInput').value.trim();if(!S.q)return;if(location.hash==='#busca')route();else location.hash='busca'};
@@ -367,6 +376,6 @@ window.addEventListener('hashchange',go);
 window.TZ={POSTS,FAQ,F,OBJ};
 document.getElementById('fobj').innerHTML=OBJ.map(o=>'<li><a href="'+LK('o',o[0])+'">'+esc(o[1])+'</a></li>').join('');
 document.getElementById('ftop').innerHTML=TOP.slice(0,8).map(i=>'<li><a href="'+LK('f',i)+'">'+esc(BY[i][1])+'</a></li>').join('');
-tick();setInterval(tick,1000);
+tick();setInterval(tick,60000);
 paintQ();route();
 }

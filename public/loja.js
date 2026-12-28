@@ -16,12 +16,12 @@
    são dermocosméticos e suplementos de prateleira.
    ========================================================== */
 var LJ_PRODUTOS=[
-  {id:'serum-antissinais', nome:'Sérum antissinais',           forma:'Sérum facial',        tam:'30 ml',       preco:89.90,  img:'/img/pote/serum-antissinais-240.webp', desc:'Sérum manipulado com os ativos definidos para o seu tipo de pele, em textura leve e rótulo personalizado.'},
-  {id:'espuma-limpeza',    nome:'Espuma de limpeza facial',   forma:'Espuma',              tam:'100 ml',      preco:54.90,  img:'/img/pote/espuma-limpeza-240.webp',    desc:'Limpeza facial com ativos definidos para pele oleosa, mista ou sensível, preparada sob medida.'},
-  {id:'colageno',          nome:'Colágeno hidrolisado',       forma:'Sachê ou cápsulas',   tam:'30 doses',    preco:119.90, img:'/img/pote/colageno-240.webp',          desc:'Peptídeos de colágeno em sachê ou cápsula, sem açúcar, no sabor que você preferir.'},
-  {id:'colageno-ii',       nome:'Colágeno tipo II não desnaturado', forma:'Cápsulas',      tam:'30 cápsulas', preco:94.90,  img:'/img/pote/colageno-ii-240.webp',       desc:'Colágeno tipo II em cápsulas, na apresentação padrão da farmácia.'},
-  {id:'creatina',          nome:'Creatina monohidratada',     forma:'Sachê ou cápsulas',   tam:'Dose personalizada', preco:79.90, img:'/img/pote/creatina-240.webp',     desc:'A farmácia ajusta a forma (sachê ou cápsula) e a quantidade conforme a orientação do seu nutricionista ou médico.'},
-  {id:'vitamina-c-zinco',  nome:'Vitamina C + zinco',         forma:'Cápsulas',            tam:'60 cápsulas', preco:64.90,  img:'/img/pote/vitamina-c-zinco-240.webp',  desc:'Vitamina C e zinco em cápsulas, na apresentação padrão da farmácia.'}
+  {id:'serum-antissinais', nome:'Sérum antissinais',           forma:'Sérum facial',        tam:'30 ml',       preco:89.90,  img:'/img/dermo-real.webp', alt:'Dermocosméticos manipulados da Sete Lírios', desc:'Sérum manipulado com os ativos definidos para o seu tipo de pele, em textura leve e rótulo personalizado.'},
+  {id:'espuma-limpeza',    nome:'Espuma de limpeza facial',   forma:'Espuma',              tam:'100 ml',      preco:54.90,  img:'/img/dermo-real.webp', alt:'Dermocosméticos manipulados da Sete Lírios', desc:'Limpeza facial com ativos definidos para pele oleosa, mista ou sensível, preparada sob medida.'},
+  {id:'colageno',          nome:'Colágeno hidrolisado',       forma:'Sachê ou cápsulas',   tam:'30 doses',    preco:119.90, img:'/img/potes-real.webp', alt:'Potes de fórmulas manipuladas da Sete Lírios', desc:'Peptídeos de colágeno em sachê ou cápsula, sem açúcar, no sabor que você preferir.'},
+  {id:'colageno-ii',       nome:'Colágeno tipo II não desnaturado', forma:'Cápsulas',      tam:'30 cápsulas', preco:94.90,  img:'/img/capsulas-real.webp', alt:'Cápsulas manipuladas no laboratório da Sete Lírios', desc:'Colágeno tipo II em cápsulas, na apresentação padrão da farmácia.'},
+  {id:'creatina',          nome:'Creatina monohidratada',     forma:'Sachê ou cápsulas',   tam:'Dose personalizada', preco:79.90, img:'/img/potes-real.webp', alt:'Potes de fórmulas manipuladas da Sete Lírios', desc:'A farmácia ajusta a forma (sachê ou cápsula) e a quantidade conforme a orientação do seu nutricionista ou médico.'},
+  {id:'vitamina-c-zinco',  nome:'Vitamina C + zinco',         forma:'Cápsulas',            tam:'60 cápsulas', preco:64.90,  img:'/img/capsulas-real.webp', alt:'Cápsulas manipuladas no laboratório da Sete Lírios', desc:'Vitamina C e zinco em cápsulas, na apresentação padrão da farmácia.'}
 ];
 
 /* ==========================================================
@@ -94,7 +94,7 @@ function mountSections(){
 function renderProducts(){
   var g=$('lj-grid'); if(!g)return;
   g.innerHTML=LJ_PRODUTOS.map(function(p){
-    return '<article class="lj-card"><div class="lj-ph"><img src="'+p.img+'" alt="'+esc(p.nome)+', embalagem Sete Lírios (imagem ilustrativa)" width="240" height="300" loading="lazy" decoding="async"></div>'+
+    return '<article class="lj-card"><div class="lj-ph"><img src="'+p.img+'" alt="'+esc(p.alt||p.nome)+'" width="1000" height="700" loading="lazy" decoding="async"></div>'+
     '<div class="lj-bd"><span class="lj-meta">'+esc(p.forma)+' · '+esc(p.tam)+'</span><h3>'+esc(p.nome)+'</h3>'+
     '<p class="lj-desc">'+esc(p.desc)+'</p>'+
     '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro · preço de demonstração</span></div>'+
@@ -125,6 +125,12 @@ function ensureChrome(){
   fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 8H6"/></svg><span class="lj-badge" id="lj-badge">0</span>';
   document.body.appendChild(fab);
 
+  var bar=document.createElement('button');
+  bar.className='lj-bar'; bar.id='lj-bar'; bar.type='button';
+  bar.setAttribute('aria-label','Ver carrinho da loja');
+  bar.innerHTML='<span id="lj-bar-t">Ver carrinho</span><b id="lj-bar-v"></b>';
+  document.body.appendChild(bar);
+
   var ovl=document.createElement('div'); ovl.className='lj-ovl'; ovl.id='lj-ovl'; document.body.appendChild(ovl);
 
   var dr=document.createElement('aside');
@@ -139,7 +145,9 @@ function ensureChrome(){
   md.innerHTML='<div class="lj-box" id="lj-box"></div>';
   document.body.appendChild(md);
 }
-function paintBadge(){var b=$('lj-badge');if(!b)return;var n=cartCount();b.textContent=n;b.classList.toggle('on',n>0)}
+function paintBar(){var b=$('lj-bar');if(!b)return;var n=cartCount();b.classList.toggle('on',n>0);document.body.classList.toggle('lj-hasbar',n>0);
+  if(n>0){var t=$('lj-bar-t'),v=$('lj-bar-v');if(t)t.textContent='Ver carrinho · '+n+(n>1?' itens':' item');if(v)v.textContent=BRL.format(total())}}
+function paintBadge(){paintBar();var b=$('lj-badge');if(!b)return;var n=cartCount();b.textContent=n;b.classList.toggle('on',n>0)}
 function entregaOptions(sel){
   return LJ_ENTREGA.map(function(z){
     if(!z.bairros.length)return '<option value="'+z.zona+'" data-zona="'+z.zona+'"'+(sel===z.zona&&!entrega.bairro?' selected':'')+'>'+esc(z.rotulo)+' — grátis</option>';
@@ -152,7 +160,7 @@ function renderCart(){
   var box=$('lj-items'), foot=$('lj-foot'); if(!box||!foot)return;
   var ids=Object.keys(cart).filter(function(k){return prod(k)&&cart[k]>0});
   if(!ids.length){
-    box.innerHTML='<p class="lj-cempty">Seu carrinho está vazio.<br>Veja os produtos da <a href="#loja" data-lj-close>Loja Sete Lírios</a>.</p>';
+    box.innerHTML='<img class="lj-cimg" src="/img/loja-real-480.webp" alt="Interior da farmácia Sete Lírios" loading="lazy"><p class="lj-cempty">Seu carrinho está vazio.<br>Veja os produtos da <a href="#loja" data-lj-close>Loja Sete Lírios</a>.</p>';
     foot.innerHTML=''; return;
   }
   box.innerHTML=ids.map(function(id){var p=prod(id);
@@ -187,7 +195,8 @@ function checkoutHTML(){
   '<fieldset><legend>Entrega</legend>'+
   '<label>Bairro em Franca ou retirada<select name="entrega" id="lj-ck-entrega">'+entregaOptions(entrega.zona)+'</select></label>'+
   '<div id="lj-ck-addr"><label>Endereço e número *<input type="text" name="endereco" autocomplete="street-address"></label>'+
-  '<label>Complemento <span>(opcional)</span><input type="text" name="compl"></label></div></fieldset>'+
+  '<label>Complemento <span>(opcional)</span><input type="text" name="compl"></label></div>'+
+  '<p class="lj-eta" id="lj-ck-eta" role="status"></p></fieldset>'+
   '<fieldset><legend>Pagamento</legend>'+
   '<div class="lj-pay"><label><input type="radio" name="pag" value="Pix" checked> Pix</label>'+
   '<label><input type="radio" name="pag" value="Cartão"> Cartão</label></div>'+
@@ -213,6 +222,12 @@ function cardHTML(){
   '<label>CVV *<input type="text" name="cardcvv" inputmode="numeric" placeholder="123" maxlength="4"></label></div>'+
   '<p class="lj-hint">Neste site, o número do cartão nunca é salvo nem registrado: na loja oficial ele é tokenizado pelo Mercado Pago antes de qualquer envio.</p></div>';
 }
+function etaTxt(){
+  if(entrega.zona==='retirada')return 'Pronto para retirada conforme o preparo da sua fórmula.';
+  var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',hour:'numeric',hour12:false}).format(new Date())%24;
+  return h<15?'Previsão: hoje, até o fim do expediente — pedidos confirmados antes das 15h saem no mesmo dia.':'Previsão: amanhã de manhã — pedidos confirmados a partir das 15h.';
+}
+function paintEta(){var e=$('lj-ck-eta');if(e)e.textContent=etaTxt()}
 function paintCkSum(){
   var s=$('lj-ck-sum'); if(!s)return;
   s.innerHTML='<div class="lj-row"><span>Subtotal</span><b>'+BRL.format(subtotal())+'</b></div>'+
@@ -226,7 +241,7 @@ function openCheckout(){
   $('lj-box').innerHTML=checkoutHTML();
   $('lj-modal').classList.add('on'); document.body.classList.add('lj-lock');
   $('lj-pix').innerHTML=pixHTML(); $('lj-card').innerHTML=cardHTML();
-  paintCkSum(); syncCkAddr();
+  paintCkSum(); syncCkAddr(); paintEta();
 }
 function closeModal(){var m=$('lj-modal');if(m)m.classList.remove('on');document.body.classList.remove('lj-lock')}
 function luhn(n){var s=0,alt=false;for(var i=n.length-1;i>=0;i--){var d=+n[i];if(alt){d*=2;if(d>9)d-=9}s+=d;alt=!alt}return n.length>=13&&s%10===0}
@@ -307,9 +322,9 @@ function rxSubmit(form){
 document.addEventListener('click',function(ev){
   var anc=ev.target.closest?ev.target.closest('a[href="#loja"],a[href="#enviar-receita"],a[href="#meus-pedidos"]'):null;
   if(anc){var dest=$(anc.getAttribute('href').slice(1));if(dest){ev.preventDefault();closeCart();dest.scrollIntoView({behavior:'smooth',block:'start'});return}}
-  var t=ev.target.closest('[data-lj-add],[data-lj-inc],[data-lj-dec],[data-lj-rm],[data-lj-reorder],[data-lj-close],[data-lj-closemodal],#lj-fab,#lj-ovl,#lj-checkout,#lj-copypix');
+  var t=ev.target.closest('[data-lj-add],[data-lj-inc],[data-lj-dec],[data-lj-rm],[data-lj-reorder],[data-lj-close],[data-lj-closemodal],#lj-fab,#lj-bar,#lj-ovl,#lj-checkout,#lj-copypix');
   if(!t)return;
-  if(t.id==='lj-fab'){openCart();return}
+  if(t.id==='lj-fab'||t.id==='lj-bar'){openCart();return}
   if(t.id==='lj-ovl'||t.hasAttribute('data-lj-close')){closeCart();return}
   if(t.hasAttribute('data-lj-closemodal')){closeModal();return}
   if(t.hasAttribute('data-lj-add')){addToCart(t.getAttribute('data-lj-add'),1);openCart();return}
@@ -336,7 +351,7 @@ document.addEventListener('change',function(ev){
     var zona=opt?opt.getAttribute('data-zona'):'retirada';
     var bairro=(zona&&zona!=='retirada'&&t.value!==zona)?t.value:'';
     setEntrega(zona||'retirada',bairro);
-    if(t.id==='lj-ck-entrega'){paintCkSum();syncCkAddr()}
+    if(t.id==='lj-ck-entrega'){paintCkSum();syncCkAddr();paintEta()}
     return;
   }
   if(t.name==='pag'){
