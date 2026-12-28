@@ -110,7 +110,7 @@ const FAQ=[
 /* Vídeo do hero: banco de imagens Pexels (cottonbro studio — farmacêutico despejando pó de medicamento em balança). Substituir pela filmagem real do laboratório da farmácia. */
 const HERO_VIDEO='https://videos.pexels.com/video-files/8667844/8667844-hd_1366_720_25fps.mp4';
 const SLIDES=[
- {k:'Alta performance',t:['Sua fórmula de','<em>alta performance</em>','começa aqui.'],p:'Creatina, beta-alanina, magnésio e mais, manipulados na dose da sua prescrição no nosso laboratório em Franca.',a:['Enviar minha receita','wa'],b:null,img:'atleta/largada',op:'50% 40%',alt:'Atleta em posição de largada em estúdio escuro',bg:'#0a841c'},
+ {k:'Alta performance',t:['Sua fórmula de','<em>alta performance</em>','começa aqui.'],p:'Creatina, beta-alanina, magnésio e mais, manipulados na dose da sua prescrição no nosso laboratório em Franca.',a:['Enviar minha receita','wa'],b:null,img:'laboratorio-real',op:'center 40%',alt:'Farmacêutico preparando fórmula no laboratório da Sete Lírios',bg:'#0a841c'},
  {k:'Treino e recuperação',t:['Treino pesado,','<em>recuperação</em>','na dose certa.'],p:'Magnésio, ômega 3 e fórmulas para o pós-treino, preparadas para você e conferidas pelo farmacêutico.',a:['Ver fórmulas','#o-performance'],b:null,img:'atleta/halteres',op:'60% 35%',alt:'Homem treinando com halteres na academia',bg:'#0a841c'},
  {k:'Manipulação individualizada',t:['Cada cápsula','pesada para','<em>uma pessoa só.</em>'],p:'Do ativo ao rótulo, toda fórmula passa pela conferência do farmacêutico no nosso laboratório.',a:['Como funciona','#receita'],b:null,img:'atleta/treino-maquina',op:'60% 30%',alt:'Homem treinando em aparelho de musculação',bg:'#0a841c'},
  {k:'Orçamento pelo WhatsApp',t:['Mande a foto','da receita','<em>no WhatsApp.</em>'],p:'O farmacêutico confere a fórmula e envia valor, prazo e forma de uso. Você só confirma se quiser.',a:['Enviar receita agora','wa'],b:null,img:'potes-real',op:'center 45%',alt:'Fórmulas manipuladas da Sete Lírios no balcão',bg:'#0a841c'}
@@ -125,8 +125,8 @@ function heroCar(){
     if(x[1]==='route')return '<a class="btn '+cls+' js-route" href="#">'+x[0]+ar+'</a>';
     return '<a class="btn '+cls+'" href="'+x[1]+'">'+x[0]+ar+'</a>'};
   return '<section class="hcar" id="hcar" aria-roledescription="carrossel" aria-label="Destaques"><div class="hc-track" tabindex="0">'+SLIDES.map((s,i)=>{const h='h2';
-    return '<article class="hc-slide'+(s.img?' ph':'')+(s.cls?' '+s.cls:'')+(i?'':' on')+'" style="--sbg:'+s.bg+'" aria-roledescription="slide" aria-label="'+(i+1)+' de '+SLIDES.length+'">'+(s.img?(()=>{const ps=picSet(s.img);return '<div class="photo" style="--op:'+(s.op||'center')+'">'+(i===0?'<video class="hv" autoplay muted loop playsinline preload="metadata" poster="'+ps[0]+'" src="'+HERO_VIDEO+'" onerror="this.remove()" aria-hidden="true"></video>':'')+'<img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 1000px, 100vw" alt="'+s.alt+'" width="1600" height="1067" '+(i?'loading="lazy" ':'fetchpriority="high" ')+'decoding="async"></div>'})():'')+'<div class="hc-txt"><span class="kick">'+s.k+'</span><'+h+'>'+s.t.map(x=>'<span>'+x+'</span>').join('')+'</'+h+'><p>'+s.p+'</p><div class="hc-cta">'+b(s.a,'')+b(s.b,'ghost')+'</div></div>'+heroArt(s)+'</article>'}).join('')+
-  '</div><button class="hc-nav prev" aria-label="Destaque anterior">‹</button><button class="hc-nav next" aria-label="Próximo destaque">›</button><div class="hc-dots" role="tablist" aria-label="Escolher destaque">'+SLIDES.map((s,i)=>'<button role="tab" aria-label="Destaque '+(i+1)+'"'+(i?'':' class="on" aria-selected="true"')+'><i></i></button>').join('')+'</div><div class="hc-chip">'+ico('truck')+'<span><b>Entrega rápida em Franca</b> · peça de manhã, receba hoje</span></div></section>';
+    return '<article class="hc-slide'+(s.img?' ph':'')+(s.cls?' '+s.cls:'')+(i?'':' on')+'" style="--sbg:'+s.bg+'" aria-roledescription="slide" aria-label="'+(i+1)+' de '+SLIDES.length+'">'+(s.img?(()=>{const ps=picSet(s.img);return '<div class="photo" style="--op:'+(s.op||'center')+'">'+(i===0?'<video class="hv" autoplay muted loop playsinline preload="metadata" poster="'+ps[0]+'" src="'+HERO_VIDEO+'" onerror="this.remove()" aria-hidden="true"></video>':'')+'<img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 1000px, 100vw" alt="'+s.alt+'" width="1600" height="1067" '+(i?'loading="lazy" ':'fetchpriority="high" ')+'decoding="async"></div>'})():'')+'<div class="hc-txt"><div class="hc-chip">'+ico('truck')+'<span><b>Entrega rápida em Franca</b> · peça de manhã, receba hoje</span></div><span class="kick">'+s.k+'</span><'+h+'>'+s.t.map(x=>'<span>'+x+'</span>').join('')+'</'+h+'><p>'+s.p+'</p><div class="hc-cta">'+b(s.a,'')+b(s.b,'ghost')+'</div></div>'+heroArt(s)+'</article>'}).join('')+
+  '</div><button class="hc-nav prev" aria-label="Destaque anterior">‹</button><button class="hc-nav next" aria-label="Próximo destaque">›</button><div class="hc-dots" role="tablist" aria-label="Escolher destaque">'+SLIDES.map((s,i)=>'<button role="tab" aria-label="Destaque '+(i+1)+'"'+(i?'':' class="on" aria-selected="true"')+'><i></i></button>').join('')+'</div></section>';
 }
 const trust=()=>'<div class="trust"><div class="in">'+[
  ['<i class="st">5,0</i>','Nota 5,0 no Google','Avaliação dos clientes da farmácia'],
@@ -171,7 +171,7 @@ const quizSection=()=>`<section class="band" id="quiz" style="padding-top:6px"><
 function paintQuiz(){const b=document.getElementById('qb');if(!b)return;b.innerHTML=quizBody();document.querySelectorAll('#qbar i').forEach((x,i)=>x.classList.toggle('on',i<=QZ.s))}
 
 const OC={performance:'#0a841c',energia:'#3f9a1f',imunidade:'#1a7a52',sono:'#245f7a',articulacoes:'#2b6c6c',pele:'#8a6a2c',cabelo:'#7a5a24',mulher:'#7c3a62'};
-const OPH={performance:'atleta/anilha',energia:'atleta/halteres',imunidade:'atleta/abdomen',sono:'atleta/descanso',articulacoes:'atleta/agachamento',pele:'dermo-real',cabelo:'potes-real',mulher:'atleta/treino-feminino'};
+const OPH={performance:'potes-real',energia:'capsulas-real',imunidade:'consultorio-real',sono:'loja-real',articulacoes:'laboratorio-real',pele:'dermo-real',cabelo:'potes-real',mulher:'fachada-real'};
 const objCards=()=>'<div class="railw"><div class="objs">'+OBJ.map(o=>{const ps=picSet(OPH[o[0]]);return '<a class="obj" href="'+LK('o',o[0])+'"><img class="obg" src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:1100px) 240px, 62vw" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="t">'+esc(o[1])+'</span><span class="s"><span>'+esc(o[2])+'</span><b aria-hidden="true">→</b></span></a>'}).join('')+'</div></div>';
 const campBox=()=>{const st=shop();return '<a class="cbox js-wa" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div><span class="lb">Atendimento hoje</span><b>Receita na mão?</b></div><div class="cd">'+statusHTML(st)+'</div><span class="go">Enviar receita no WhatsApp</span></a>'};
 
@@ -182,7 +182,6 @@ function home(){
   return heroCar()+dband()+trust()+
   `<section class="band" id="objetivos"><div class="wrap"><div class="obw"><div><h1>Farmácia de manipulação</h1><h2>Os melhores manipulados para seus objetivos</h2><p>Fórmulas preparadas no nosso laboratório em Franca, na dose da sua prescrição.</p></div>${objCards()}</div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap">${shead('Manipulados mais buscados','#formulas')}<div class="camp rv">${campBox()}${rail(pk(TOP))}</div><p class="note">Ativos, doses e forma farmacêutica são definidos na prescrição ou com o farmacêutico; o valor é informado no orçamento.</p></div></section>
-  ${brk('atleta/agachamento','50% 30%','Constância é o que transforma treino em resultado','Diga quando começou o pote e quantas doses usa por dia. A gente avisa no WhatsApp antes de acabar.',waBtn('Quero o lembrete','Olá! Quero receber lembrete de recompra da minha fórmula. Comecei o pote em: __ / uso __ doses por dia.'))}
   ${banners()}
     ${rxSection()}
   ${procSection()}
@@ -294,8 +293,25 @@ function initHero(){
   if(RM)C.classList.add('paused');set(0);arm();
 }
 function initRails(){V.querySelectorAll('.rail,.circs').forEach(r=>{const w=r.parentElement.classList.contains('railw')?r.parentElement:null;let box=w;if(!box){box=document.createElement('div');box.className='railw';r.before(box);box.append(r)}if(box.querySelector('.rnav'))return;const p=document.createElement('button'),n=document.createElement('button');p.className='rnav p';n.className='rnav n';p.textContent='‹';n.textContent='›';p.setAttribute('aria-label','Anteriores');n.setAttribute('aria-label','Próximos');box.append(p,n);const st=()=>{p.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};p.onclick=()=>r.scrollBy({left:-r.clientWidth*.9});n.onclick=()=>r.scrollBy({left:r.clientWidth*.9});r.addEventListener('scroll',st,{passive:true});st()})}
-function initReveal(){V.querySelectorAll('.rv').forEach(r=>r.querySelectorAll('.card,.post,.ot,.step,.pstep').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,7))));V.querySelectorAll('.circs .circ').forEach((c,i)=>c.style.setProperty('--i',i));const els=V.querySelectorAll('.rv:not(.in),.shead:not(.in),.circs:not(.in),.brk:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in');else io.observe(e)})}
+/* Revelação robusta: o conteúdo é VISÍVEL por padrão. O estado oculto só
+   existe com a classe .pre, aplicada pelo JS apenas a elementos fora da
+   viewport no momento da varredura. Um MutationObserver cobre nós
+   inseridos depois (SPA e remounts da loja) e uma rede de segurança de
+   1200ms força .in em qualquer elemento ainda oculto. */
+let _rio=null,_rft=null,_rmt=null;
+function rvForce(){document.querySelectorAll('.pre:not(.in)').forEach(e=>e.classList.add('in'))}
+function rvScan(){
+  document.querySelectorAll('.rv').forEach(r=>r.querySelectorAll('.card,.post,.ot,.step,.pstep').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,7))));
+  document.querySelectorAll('.circs .circ').forEach((c,i)=>c.style.setProperty('--i',i));
+  const els=document.querySelectorAll('.rv:not(.in),.shead:not(.in),.circs:not(.in),.brk:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  if(!_rio)_rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');_rio.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.bottom>0&&r.top<innerHeight)e.classList.add('in');else{e.classList.add('pre');_rio.observe(e)}});
+  clearTimeout(_rft);_rft=setTimeout(rvForce,1200);
+}
+function initReveal(){rvScan()}
+window.SLReveal={scan:rvScan,force:rvForce};
+document.addEventListener('DOMContentLoaded',()=>{if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(_rmt);_rmt=setTimeout(rvScan,80)}).observe(document.body,{childList:true,subtree:true})});
 function paintGoal(){const n=qcount(),g=document.getElementById('goal');if(!g)return;g.innerHTML='<span>'+(n?'Sua lista: <b>'+n+' fórmula'+(n>1?'s':'')+'</b> · enviar orçamento':'Monte sua lista e receba o <b>orçamento no WhatsApp</b>')+'</span><span class="bars">'+[1,2,3].map(i=>'<i'+(n>=i?' class="on"':'')+'></i>').join('')+'</span>'}
 function after(){
   document.body.classList.toggle('haspbar',!!V.querySelector('.pbar'));
@@ -355,8 +371,8 @@ document.addEventListener('click',e=>{if(F.classList.contains('open')&&!F.contai
 F.addEventListener('submit',()=>setO(false));window.addEventListener('hashchange',()=>setO(false));})();
 document.getElementById('sForm').onsubmit=e=>{e.preventDefault();S.q=document.getElementById('sInput').value.trim();if(!S.q)return;if(location.hash==='#busca')route();else location.hash='busca'};
 const py=document.getElementById('payi');if(py)py.innerHTML=['pix','credito','debito','dinheiro'].map(payTile).join('');
-document.getElementById('legal').innerHTML='<span>'+esc([LEGAL.fantasia,LEGAL.razao,LEGAL.cnpj&&'CNPJ '+LEGAL.cnpj,LEGAL.end,LEGAL.rt&&'Farmacêutico responsável: '+LEGAL.rt+(LEGAL.crf?' · CRF-SP '+LEGAL.crf:''),LEGAL.afe&&'AFE '+LEGAL.afe].filter(Boolean).join(' · '))+'</span><span>As informações deste site não substituem consulta, diagnóstico ou prescrição de profissional habilitado. Não se automedique. Imagens ilustrativas.</span><span><a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a> · <a href="#info-farmaceutica">Informações farmacêuticas</a></span>';
-const wz=document.getElementById('waze');if(wz)wz.href='https://waze.com/ul?ll='+GEO+'&navigate=yes';wz.target='_blank';wz.rel='noopener';
+document.getElementById('legal').innerHTML='<span>'+esc([LEGAL.fantasia,LEGAL.razao,LEGAL.cnpj&&'CNPJ '+LEGAL.cnpj,LEGAL.end,LEGAL.rt&&'Farmacêutico responsável: '+LEGAL.rt+(LEGAL.crf?' · CRF-SP '+LEGAL.crf:''),LEGAL.afe&&'AFE '+LEGAL.afe].filter(Boolean).join(' · '))+'</span><span>As informações deste site não substituem consulta, diagnóstico ou prescrição de profissional habilitado. Não se automedique. Imagens ilustrativas.</span>';
+const wz=document.getElementById('waze');if(wz){wz.href='https://waze.com/ul?ll='+GEO+'&navigate=yes';wz.target='_blank';wz.rel='noopener'}
 
 const PATHMAP={formula:'f-',objetivo:'o-',blog:'b-'},PAGESEG=['termos','privacidade','info-farmaceutica'];
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;
