@@ -95,7 +95,7 @@ function mountSections(){
 function renderProducts(){
   var g=$('lj-grid'); if(!g)return;
   g.innerHTML=LJ_PRODUTOS.map(function(p){
-    return '<article class="lj-card"><div class="lj-ph"><img src="'+p.img+'" alt="'+esc(p.alt||p.nome)+'" width="1000" height="700" loading="lazy" decoding="async"></div>'+
+    return '<article class="lj-card"><div class="lj-ph"><img src="'+p.img.replace('.webp','-240.webp')+'" srcset="'+p.img.replace('.webp','-240.webp')+' 240w, '+p.img+' 480w" sizes="(min-width:820px) 350px, 45vw" alt="'+esc(p.alt||p.nome)+'" width="480" height="600" loading="lazy" decoding="async"></div>'+
     '<div class="lj-bd"><span class="lj-meta">'+esc(p.forma)+' · '+esc(p.tam)+'</span><h3>'+esc(p.nome)+'</h3>'+
     '<p class="lj-desc">'+esc(p.desc)+'</p>'+
     '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro · preço de demonstração</span></div>'+
@@ -165,7 +165,7 @@ function renderCart(){
     foot.innerHTML=''; return;
   }
   box.innerHTML=ids.map(function(id){var p=prod(id);
-    return '<div class="lj-item"><img src="'+p.img+'" alt="" width="240" height="300" loading="lazy">'+
+    return '<div class="lj-item"><img src="'+p.img.replace('.webp','-240.webp')+'" alt="" width="240" height="300" loading="lazy" decoding="async">'+
     '<div><h4>'+esc(p.nome)+'</h4><span class="lj-ip">'+BRL.format(p.preco)+'</span><br>'+
     '<span class="lj-qty"><button type="button" data-lj-dec="'+id+'" aria-label="Diminuir">−</button><b>'+cart[id]+'</b><button type="button" data-lj-inc="'+id+'" aria-label="Aumentar">+</button></span> '+
     '<button class="lj-rm" type="button" data-lj-rm="'+id+'">remover</button></div>'+

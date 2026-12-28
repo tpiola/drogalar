@@ -110,7 +110,19 @@ const picSet=(n,a,b)=>n.startsWith('atleta/')?['/img/'+n+'-800.webp','/img/'+n+'
 const pk=ids=>ids.map(i=>BY[i]||F[0]);
 function hero(){
   const ps=picSet('laboratorio-real');
-  return '<section class="hero" id="hero"><div class="hero-txt"><span class="kick">Manipulação individualizada · Franca/SP</span><h2>Cada cápsula pesada para <em>uma pessoa só.</em></h2><p>Sua fórmula é manipulada no nosso laboratório em Franca, na dose da sua prescrição e com a conferência do farmacêutico. Pedidos confirmados pela manhã saem no mesmo dia.</p><div class="hc-cta"><a class="btn js-wa" data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#">Enviar minha receita<span class="ar" aria-hidden="true">→</span></a><a class="tlink" href="#loja">Ver a loja<span class="ar" aria-hidden="true">→</span></a></div></div><figure class="hero-ph"><video class="hv" autoplay muted loop playsinline preload="metadata" poster="'+ps[0]+'" src="'+HERO_VIDEO+'" onerror="this.remove()" aria-hidden="true"></video><img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 55vw, 100vw" alt="Farmacêutico preparando fórmula no laboratório da Sete Lírios" width="1000" height="1774" fetchpriority="high" decoding="async"></figure></section>';
+  return '<section class="hero" id="hero"><div class="hero-txt"><span class="kick">Manipulação individualizada · Franca/SP</span><h2>Cada cápsula pesada para <em>uma pessoa só.</em></h2><p>Sua fórmula é manipulada no nosso laboratório em Franca, na dose da sua prescrição e com a conferência do farmacêutico. Pedidos confirmados pela manhã saem no mesmo dia.</p><div class="hc-cta"><a class="btn js-wa" data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#">Enviar minha receita<span class="ar" aria-hidden="true">→</span></a><a class="tlink" href="#loja">Ver a loja<span class="ar" aria-hidden="true">→</span></a></div></div><figure class="hero-ph"><video class="hv" muted loop playsinline preload="none" poster="'+ps[0]+'" data-hv="'+HERO_VIDEO+'" aria-hidden="true"></video><img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="(min-width:820px) 55vw, 100vw" alt="Farmacêutico preparando fórmula no laboratório da Sete Lírios" width="1000" height="1774" fetchpriority="high" decoding="async"></figure></section>';
+}
+/* Vídeo do hero sob demanda: a foto (poster) é o LCP e pinta primeiro.
+   O vídeo remoto só é buscado quando o hero está visível, em telas >=820px
+   e em conexões que permitem (nunca com saveData ou 2G). */
+function initHeroVideo(){
+  const v=document.querySelector('.hero-ph video.hv[data-hv]');
+  if(!v||v.dataset.on)return;v.dataset.on='1';
+  const c=navigator.connection||{};
+  if(c.saveData||/2g/.test(c.effectiveType||''))return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 819px)').matches)return;
+  const start=()=>{if(v.dataset.ld)return;v.dataset.ld='1';v.src=v.dataset.hv;v.load();const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'80px'});io.observe(v)}else start();
 }
 const trust=()=>'<div class="trust"><div class="in">'+[
  ['<i class="st">5,0</i>','Nota 5,0 no Google','Avaliação dos clientes da farmácia'],
@@ -156,7 +168,6 @@ const objIndex=()=>'<div class="obw2"><figure class="obph"><img src="/img/loja-r
 const campBox=()=>{const st=shop();return '<a class="cbox js-wa" data-live data-m="Olá! Vim pelo site e quero enviar minha receita para orçamento." href="#"><div><span class="lb">Atendimento hoje</span><b>Receita na mão?</b></div><div class="cd">'+statusHTML(st)+'</div><span class="go">Enviar receita no WhatsApp</span></a>'};
 
 const brk=(img,op,h,p,cta,r)=>{const ps=picSet(img);return '<section class="brk'+(r?' r':'')+'" style="--op:'+op+'"><img src="'+ps[0]+'" srcset="'+ps[1]+'" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="in"><div class="bx"><h2>'+h+'</h2><p>'+p+'</p><div class="hc-cta">'+cta+'</div></div></div></section>'};
-const waBtn=(t,m,cls)=>'<a class="btn '+(cls||'')+' js-wa" data-m="'+m+'" href="#">'+t+'<span class="ar" aria-hidden="true">→</span></a>';
 const seoText=()=>`<section class="band" style="padding-top:10px"><div class="wrap seo"><h2>Farmácia de manipulação em Franca/SP</h2><div class="cols"><div><p>A Sete Lírios é uma farmácia de manipulação, homeopatia e drogaria na Av. Brasil, 815, sala 2, Vila Aparecida, em Franca/SP. As fórmulas são preparadas no laboratório próprio da loja, uma a uma, a partir da prescrição do médico ou nutricionista e com conferência do farmacêutico.</p><p>Para quem treina, manipulamos fórmulas de creatina, beta-alanina, magnésio, coenzima Q10, ômega 3 e vitaminas, na dose e na forma farmacêutica indicadas: cápsula, sachê, gotas ou líquido. Também preparamos dermocosméticos, fórmulas para cabelo e unhas e fórmulas para a saúde da mulher.</p></div><div><h3>Como fazer o pedido</h3><ul><li>Envie a foto da receita pelo WhatsApp (16) 99244-0470.</li><li>Receba valor, prazo e forma de uso conferidos pelo farmacêutico.</li><li>Retire na loja ou receba em Franca, pagando por Pix, cartão ou dinheiro.</li></ul><h3>Horário de atendimento</h3><p>Segunda a sábado, das 8h às 20h. Domingo, das 9h às 12h.</p></div></div></div></section>`;
 function home(){
   return hero()+dband()+trust()+
@@ -270,7 +281,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(window.MutationObserver)new
 function paintGoal(){const n=qcount(),g=document.getElementById('goal');if(!g)return;g.innerHTML='<span>'+(n?'Sua lista: <b>'+n+' fórmula'+(n>1?'s':'')+'</b> · enviar orçamento':'Monte sua lista e receba o <b>orçamento no WhatsApp</b>')+'</span><span class="bars">'+[1,2,3].map(i=>'<i'+(n>=i?' class="on"':'')+'></i>').join('')+'</span>'}
 function after(){
   document.body.classList.toggle('haspbar',!!V.querySelector('.pbar'));
-  initRails();initReveal();tick();
+  initRails();initReveal();tick();initHeroVideo();
   document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa(a.dataset.m||'Olá! Vim pelo site.');a.target='_blank';a.rel='noopener'});
   document.querySelectorAll('.js-route').forEach(a=>{a.href='https://www.google.com/maps/dir/?api=1&destination='+GEO;a.target='_blank';a.rel='noopener'});
   const nl=document.getElementById('nlForm');if(nl)nl.onsubmit=e=>{e.preventDefault();const F2=new FormData(nl);const m=document.getElementById('nlMsg');if(!F2.get('n')||!F2.get('c')||!F2.get('ok')){m.className='err';m.textContent='Preencha nome, contato e marque a autorização.';return}m.className='ok';m.textContent='Pronto! Abrimos o WhatsApp para confirmar seu cadastro.';window.open(wa('Olá! Quero receber os conteúdos da Sete Lírios. Nome: '+F2.get('n')+'. Contato: '+F2.get('c')+'. Autorizo o envio.'),'_blank','noopener');nl.reset()};
