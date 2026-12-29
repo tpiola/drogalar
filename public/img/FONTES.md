@@ -22,7 +22,7 @@ da foto no Pexels.
 | perf-terra-close.webp | https://www.pexels.com/photo/949129/ | Victor Freitas | Galeria da página Performance |
 | perf-press.webp | https://www.pexels.com/photo/931321/ | Victor Freitas | Galeria da página Performance |
 | perf-largada.webp | https://www.pexels.com/photo/936094/ | nappy | Cartão e detalhe da Beta-alanina |
-| perf-largada-close.webp | https://www.pexels.com/photo/8455978/ | Mikhail Nilov | Capa do post "Cápsula, sachê ou líquido" (blog) |
+| perf-largada-close.webp | https://www.pexels.com/photo/8455978/ | Mikhail Nilov | Reserva (não exibida; a capa de atletismo não combinava com o post de formas farmacêuticas) |
 | perf-po-shaker.webp | https://www.pexels.com/photo/15120889/ | Krzysztof Biernat | Cartão e detalhe da Creatina |
 | perf-shaker-banco.webp | https://www.pexels.com/photo/16513595/ | Anete Lusina | Galeria da página Performance |
 | perf-shaker-mao.webp | https://www.pexels.com/photo/4378601/ | kaboompics | Reserva (galeria/banco de imagens) |
