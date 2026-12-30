@@ -103,7 +103,7 @@ function renderProducts(){
     '<div><dt>Conferência</dt><dd>Farmacêutico responsável</dd></div>'+
     '</dl>'+
     '<p class="lj-desc">'+esc(p.desc)+'</p>'+
-    '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro · preço de demonstração</span></div>'+
+    '<div class="lj-pr"><b>'+BRL.format(p.preco)+'</b><span>Pix, cartão ou dinheiro</span></div>'+
     '<button class="btn lj-add" type="button" data-lj-add="'+p.id+'">Adicionar ao carrinho</button></div></article>';
   }).join('');
 }
@@ -182,7 +182,7 @@ function renderCart(){
    '<div class="lj-row"><span>Entrega</span><b>'+(taxa()?BRL.format(taxa()):'Grátis')+'</b></div>'+
    '<div class="lj-row tot"><span>Total</span><span>'+BRL.format(total())+'</span></div>'+
    '<button class="btn" type="button" id="lj-checkout">Finalizar compra</button>'+
-   '<p style="font-size:12.5px;color:var(--mut);text-align:center">Taxas de entrega de demonstração.</p>';
+   '<p style="font-size:12.5px;color:var(--mut);text-align:center">Taxas de entrega por bairro em Franca.</p>';
 }
 function openCart(){ensureChrome();renderCart();$('lj-drawer').classList.add('on');$('lj-ovl').classList.add('on');document.body.classList.add('lj-lock')}
 function closeCart(){var d=$('lj-drawer'),o=$('lj-ovl');if(d)d.classList.remove('on');if(o)o.classList.remove('on');document.body.classList.remove('lj-lock')}
