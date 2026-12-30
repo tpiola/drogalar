@@ -267,7 +267,7 @@ function route(){
   if(ld){const s=document.createElement('script');s.type='application/ld+json';s.id='ldv';s.textContent=JSON.stringify(ld);document.head.appendChild(s)}
   const h1=V.querySelector('h1');setMeta(h);document.title=(h==='inicio'||V.querySelector('.hero')||!h1)?'Sete Lírios Manipulação | Farmácia de manipulação em Franca/SP':h1.textContent+' | Sete Lírios Manipulação';
 }
-function initRails(){V.querySelectorAll('.rail,.circs').forEach(r=>{const w=r.parentElement.classList.contains('railw')?r.parentElement:null;let box=w;if(!box){box=document.createElement('div');box.className='railw';r.before(box);box.append(r)}if(box.querySelector('.rnav'))return;const p=document.createElement('button'),n=document.createElement('button');p.className='rnav p';n.className='rnav n';p.textContent='‹';n.textContent='›';p.setAttribute('aria-label','Anteriores');n.setAttribute('aria-label','Próximos');box.append(p,n);const st=()=>{p.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};p.onclick=()=>r.scrollBy({left:-r.clientWidth*.9});n.onclick=()=>r.scrollBy({left:r.clientWidth*.9});r.addEventListener('scroll',st,{passive:true});st()})}
+/* trilhos horizontais foram aposentados: as listas de cartões são grades fixas (sem carrossel, sem botões de rolagem) */
 /* Revelação robusta: o conteúdo é VISÍVEL por padrão. O estado oculto só
    existe com a classe .pre, aplicada pelo JS apenas a elementos fora da
    viewport no momento da varredura. Um MutationObserver cobre nós
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(window.MutationObserver)new
 function paintGoal(){const n=qcount(),g=document.getElementById('goal');if(!g)return;g.innerHTML='<span>'+(n?'Sua lista: <b>'+n+' fórmula'+(n>1?'s':'')+'</b> · enviar orçamento':'Monte sua lista e receba o <b>orçamento no WhatsApp</b>')+'</span><span class="bars">'+[1,2,3].map(i=>'<i'+(n>=i?' class="on"':'')+'></i>').join('')+'</span>'}
 function after(){
   document.body.classList.toggle('haspbar',!!V.querySelector('.pbar'));
-  initRails();initReveal();tick();initHeroVideo();
+  initReveal();tick();initHeroVideo();
   document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa(a.dataset.m||'Olá! Vim pelo site.');a.target='_blank';a.rel='noopener'});
   document.querySelectorAll('.js-route').forEach(a=>{a.href='https://www.google.com/maps/dir/?api=1&destination='+GEO;a.target='_blank';a.rel='noopener'});
   const nl=document.getElementById('nlForm');if(nl)nl.onsubmit=e=>{e.preventDefault();const F2=new FormData(nl);const m=document.getElementById('nlMsg');if(!F2.get('n')||!F2.get('c')||!F2.get('ok')){m.className='err';m.textContent='Preencha nome, contato e marque a autorização.';return}m.className='ok';m.textContent='Pronto! Abrimos o WhatsApp para confirmar seu cadastro.';window.open(wa('Olá! Quero receber os conteúdos da Sete Lírios. Nome: '+F2.get('n')+'. Contato: '+F2.get('c')+'. Autorizo o envio.'),'_blank','noopener');nl.reset()};
@@ -344,7 +344,7 @@ document.addEventListener('click',e=>{if(F.classList.contains('open')&&!F.contai
 F.addEventListener('submit',()=>setO(false));window.addEventListener('hashchange',()=>setO(false));})();
 document.getElementById('sForm').onsubmit=e=>{e.preventDefault();S.q=document.getElementById('sInput').value.trim();if(!S.q)return;if(location.hash==='#busca')route();else location.hash='busca'};
 const py=document.getElementById('payi');if(py)py.innerHTML=PAYL.map(payTile).join('');
-document.getElementById('legal').innerHTML='<span>'+esc([LEGAL.fantasia,LEGAL.razao,LEGAL.cnpj&&'CNPJ '+LEGAL.cnpj,LEGAL.end,LEGAL.rt&&'Farmacêutico responsável: '+LEGAL.rt+(LEGAL.crf?' · CRF-SP '+LEGAL.crf:''),LEGAL.afe&&'AFE '+LEGAL.afe].filter(Boolean).join(' · '))+'</span><span>As informações deste site não substituem consulta, diagnóstico ou prescrição de profissional habilitado. Não se automedique. Imagens ilustrativas.</span>';
+document.getElementById('legal').innerHTML='<span>'+esc([LEGAL.fantasia,LEGAL.razao,LEGAL.cnpj&&'CNPJ '+LEGAL.cnpj,LEGAL.end,LEGAL.rt&&'Farmacêutico responsável: '+LEGAL.rt+(LEGAL.crf?' · CRF-SP '+LEGAL.crf:''),LEGAL.afe&&'AFE '+LEGAL.afe].filter(Boolean).join(' · '))+'</span><span>As informações deste site não substituem consulta, diagnóstico ou prescrição de profissional habilitado. Não se automedique.</span>';
 const wz=document.getElementById('waze');if(wz){wz.href='https://waze.com/ul?ll='+GEO+'&navigate=yes';wz.target='_blank';wz.rel='noopener'}
 
 const PATHMAP={formula:'f-',objetivo:'o-',blog:'b-'},PAGESEG=['termos','privacidade','info-farmaceutica'];
