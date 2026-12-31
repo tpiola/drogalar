@@ -63,9 +63,13 @@ const REALJ={'locao-capilar':'dermo-real'};
 /* fotos reais de performance (banco de imagens Pexels — ver /img/FONTES.md) só para as fórmulas de performance; entrega via CDN de imagens do Pexels */
 const PXW=(id,w)=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+w;
 const PERFIDS={'perf-costas-barra':4720794,'perf-agachamento':1552106,'perf-agachamento-fem':1552249,'perf-terra-fem':4944006,'perf-terra-close':949129,'perf-press':931321,'perf-largada':936094,'perf-largada-close':8455978,'perf-po-shaker':15120889,'perf-shaker-banco':16513595,'perf-shaker-mao':4378601,'perf-alongamento':4804312};
-const PERFJ={'creatina':['perf-po-shaker','Suplemento em pó sendo colocado em coqueteleira',480,854],'beta-alanina':['perf-largada','Atleta em posição de largada em pista de atletismo',480,320],'magnesio-dimalato':['perf-agachamento','Atleta fazendo agachamento com barra em academia',480,722]};
+const PERFJ={'creatina':['perf-po-shaker','Suplemento em pó sendo colocado em coqueteleira',480,854]};
+/* exceção por fórmula (pedido do dono): beta-alanina e magnésio dimalato mostram o frasco oficial rotulado do próprio produto */
+const JARJ={'beta-alanina':['beta-alanina','Frasco de Beta-alanina Sete Lírios'],'magnesio-dimalato':['magnesio-dimalato','Frasco de Magnésio dimalato Sete Lírios']};
 function jar(f,cls){
-  const big=/\b(j1|big)\b/.test(cls||''),eager=/\bj[123]\b/.test(cls||''),pj=PERFJ[f[0]];
+  const big=/\b(j1|big)\b/.test(cls||''),eager=/\bj[123]\b/.test(cls||''),jj=JARJ[f[0]];
+  if(jj)return '<img class="pot jarimg '+(cls||'')+'" src="/img/pote/'+jj[0]+'-240.webp" srcset="/img/pote/'+jj[0]+'-240.webp 240w, /img/pote/'+jj[0]+'.webp 480w" sizes="'+(big?'(min-width:820px) 300px, 50vw':'(min-width:820px) 180px, 40vw')+'" alt="'+jj[1]+'" width="480" height="600" '+(eager?(/\bj1\b/.test(cls)?'fetchpriority="high" ':''):'loading="lazy" ')+'decoding="async">';
+  const pj=PERFJ[f[0]];
   if(pj)return '<img class="pot '+(cls||'')+'" src="'+PXW(PERFIDS[pj[0]],480)+'" srcset="'+PXW(PERFIDS[pj[0]],480)+' 480w, '+PXW(PERFIDS[pj[0]],1200)+' 1200w" sizes="'+(big?'(min-width:820px) 300px, 50vw':'(min-width:820px) 180px, 40vw')+'" alt="'+pj[1]+'" width="'+pj[2]+'" height="'+pj[3]+'" '+(eager?(/\bj1\b/.test(cls)?'fetchpriority="high" ':''):'loading="lazy" ')+'decoding="async">';
   const ph=REALJ[f[0]]||REALF[f[2]]||'potes-real';
   return '<img class="pot '+(cls||'')+'" src="/img/'+ph+'-480.webp" srcset="/img/'+ph+'-480.webp 520w, /img/'+ph+'.webp 1000w" sizes="'+(big?'(min-width:820px) 300px, 50vw':'(min-width:820px) 180px, 40vw')+'" alt="'+REALA[ph]+'" width="240" height="300" '+(eager?(/\bj1\b/.test(cls)?'fetchpriority="high" ':''):'loading="lazy" ')+'decoding="async">';
