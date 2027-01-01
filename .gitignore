@@ -6,3 +6,8 @@ node_modules/
 .env.*.local
 dist/
 .cache/
+
+# OS / logs / Vercel
+.DS_Store
+*.log
+.vercel/
